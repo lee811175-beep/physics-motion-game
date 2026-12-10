@@ -36,7 +36,12 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 .point-title small{color:#b4d3e4;font-size:14px;font-weight:500;text-align:right}
 .point-row{display:grid;grid-template-columns:113px minmax(0,1fr);gap:8px;padding:5px 0;align-items:baseline}
 .point-row span{color:#a6c3d5}.point-row b{color:#f6fbff;overflow-wrap:anywhere;font-weight:700}
-.point-row .point-e{color:#ffdc9d}
+ .point-row .point-e{color:#ffdc9d}
+.point-local-row b{color:#9bf0ff}
+.point-e .surface-e{display:block;line-height:1.55;margin:2px 0}
+.point-e .surface-e:first-child{color:#ffdb99}
+.point-e .surface-e:last-child{color:#c9ecf6}
+
 .point-math{margin-top:10px;border-top:1px solid #315b72;padding-top:10px;line-height:1.75;font-size:17px}
 .point-math strong{color:#8decfa;font-size:18px}.point-math div{overflow-wrap:anywhere}
 .point-math .point-numeric{color:#ffe0a8;font-size:16px}
@@ -49,17 +54,16 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 <section class="main">
  <div class="left-stack">
  <div class="pane">
-  <div class="canvas-bar"><div class="bar-title">球殼剖面示意 · 滑鼠點擊任一位置顯示該處數值</div><div class="legend"><span><i class="i"></i>空腔電場</span><span><i class="o"></i>球殼外電場</span><span><i class="g"></i>高斯球面</span></div></div>
+  <div class="canvas-bar"><div class="bar-title">球殼剖面示意 · 點擊球心、內表面或外表面，可查看 Q 倍數電荷及兩側電場</div><div class="legend"><span><i class="i"></i>空腔電場</span><span><i class="o"></i>球殼外電場</span><span><i class="g"></i>高斯球面</span></div></div>
   <div class="visual-wrap"><canvas id="scene" width="900" height="600" aria-label="同心金屬球殼剖面，中心有點電荷Q，內外表面顯示感應電荷，電場線與高斯測量球面"></canvas>
   <aside class="point-popup" id="pointPopup" hidden aria-label="所選位置電場及電荷計算">
    <div class="point-title"><span>測量點 P</span><small id="pointPlace">r = 7 cm</small></div>
-   <div class="point-row"><span>該處電荷</span><b id="pointLocal"></b></div>
-   <div class="point-row"><span>殼層電荷</span><b id="pointShell"></b></div>
+   <div class="point-row point-local-row"><span>該處電荷</span><b id="pointLocal"></b></div>
    <div class="point-row"><span>高斯面 Q<sub>包</sub></span><b id="pointEnclosed"></b></div>
    <div class="point-row"><span>電場 E<sub>r</sub></span><b class="point-e" id="pointField"></b></div>
    <div class="point-math"><strong>電場算式</strong><div>E<sub>r</sub>(r) = kQ<sub>包</sub>(r) / r<sup>2</sup></div><div id="pointFormula"></div><div class="point-numeric" id="pointNumeric"></div></div>
    <div class="point-tip" id="pointTip"></div>
-  </aside><span class="note">點擊位置右側顯示電場與公式；同一位置再點一次即可關閉。</span></div>
+  </aside><span class="note">點球心顯示 Q；點內、外邊緣顯示表面電荷及兩側電場；再點一次可關閉。</span></div>
   <div class="playbar"><button id="play" class="btn primary" type="button">❚❚ 暫停</button><button id="reset" class="btn" type="button">↺ 重設</button><span id="animState" class="state">點擊球殼剖面任一位置可顯示該處的電場與包圍電荷</span></div>
  </div>
 <section class="graphs">
@@ -77,7 +81,7 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
    <div class="slider"><label for="thick">金屬厚度 b − a <output id="thickOut">6 cm</output></label><input id="thick" type="range" min="3" max="9" value="6" step="1"></div>
   </div>
   <div class="block"><div class="title-row">點擊測量結果</div>
-   <p class="muted" style="margin:0 0 10px">點擊圖上的任意位置，數值與公式會出現在測量點 P 旁。</p>
+   <p class="muted" style="margin:0 0 10px">點擊球心的電荷圖示、內表面或外表面邊緣，可直接查看對應電荷（以 Q 倍數表示）、電場與算式。</p>
    <div class="slider"><label for="probe">距球心 r <output id="probeOut">7.0 cm</output></label><input id="probe" type="range" min="0" max="42" value="7" step="0.1"></div>
    <p id="region" class="region">空腔內：電場由中心點電荷產生。</p>
    <div class="readings"><div class="metric"><small>當地電場 Eᵣ</small><strong id="field">+7.34 kV/m</strong></div><div class="metric"><small>電場方向</small><strong id="direction">向外 →</strong></div><div class="metric"><small>高斯球面內淨電荷</small><strong id="qenc">+4.0 nC</strong></div><div class="metric"><small>所在區域</small><strong id="zone">空腔</strong></div></div>
@@ -103,7 +107,7 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
   <div class="equations"><div class="equation">空腔 <b>0 &lt; r &lt; a</b>：Eᵣ = kQ / r²</div><div class="equation">金屬 <b>a &lt; r &lt; b</b>：Eᵣ = 0</div><div class="equation">外部 <b>r &gt; b</b>：Eᵣ = k(1 + n)Q / r²（孤立，Q<sub>殼</sub> = nQ）</div><div class="equation">接地球殼：外表面電荷 = 0，故 <b>r &gt; b 時 Eᵣ = 0</b></div></div>
  </div>
  <div class="pane"><h2>教學提醒</h2><p>此圖是三維球殼的<b>二維剖面示意</b>；真正的電荷是均勻分布在內外兩個<b>球面</b>，不是只分布在畫出的圓周上。</p>
- <p>圖表顯示的是<b>帶符號的徑向電場</b>，不是電場大小；中央 Q 為負時，Eᵣ 為負代表指向球心。r = 0 的點電荷電場無定義；理想表面 r = a 或 b 處電場有不連續跳變，畫面會顯示兩側的極限值。</p>
+ <p>圖表顯示的是<b>帶符號的徑向電場</b>，不是電場大小；中央 Q 為負時，Eᵣ 為負代表指向球心。r = 0 的點電荷電場無定義；理想表面 r = a 或 b 處電場有不連續跳變，畫面會顯示「空腔側／金屬側」或「金屬側／外部側」的極限電場；點選表面顯示的是該整個球面的總電荷（Q 的倍數），不是單一微小點的電量。</p>
  <p><b>滑鼠點擊或手動選擇半徑可查看各區域公式；移動光點僅標示電場方向，所有電荷分布皆為靜電平衡狀態</b>，不是模擬電子感應的真實暫態過程。電場圖從 r = 4 cm 繪起，以免中心奇點壓縮其餘數值。</p>
  </div>
 </section>
@@ -198,7 +202,7 @@ function updateFormula(zone){
    show('formulaEval','金屬靜電平衡：E<sub>r</sub> = 0 kV/m。');
  }else if(zone==='outside'){
    show('formulaEnclosed','Q<sub>包</sub>(r) = '+qouterSymbol);
-   show('formulaSymbol','E<sub>r</sub>(r) = k[Q + ('+shellSymbol()+')] / r<sup>2</sup> = k'+outerSymbol()+' / r<sup>2</sup>');
+   show('formulaSymbol','E<sub>r</sub>(r) = k[Q + ('+shellSymbol()+')] / r<sup>2</sup> = k('+outerSymbol()+') / r<sup>2</sup>');
    show('formulaExpansion','包圍淨電荷：'+qouterStep+' = '+qouterNumber+'；r = '+roundR+' cm = '+meters+' m。');
    show('formulaEval','E<sub>r</sub> = '+kScientific+' × '+unitTerm(outer)+' / ('+meters+' m)<sup>2</sup><div>＝ '+fmt(radial(r),2)+' kV/m</div>');
  }else if(zone==='inner'){
@@ -210,7 +214,7 @@ function updateFormula(zone){
  }else if(zone==='outer'){
    const eout=K*outer/(bb*bb);
    show('formulaEnclosed','Q<sub>包</sub>(b<sup>−</sup>) = 0；Q<sub>包</sub>(b<sup>+</sup>) = '+qouterSymbol);
-   show('formulaSymbol','E<sub>r</sub>(b<sup>−</sup>) = 0；E<sub>r</sub>(b<sup>+</sup>) = k'+outerSymbol()+' / b<sup>2</sup>');
+   show('formulaSymbol','E<sub>r</sub>(b<sup>−</sup>) = 0；E<sub>r</sub>(b<sup>+</sup>) = k('+outerSymbol()+') / b<sup>2</sup>');
    show('formulaExpansion','外表面總電荷 = '+outerSymbol()+' = '+qouterNumber+'。');
    show('formulaEval','金屬側：0 kV/m；外部側：'+fmt(eout,2)+' kV/m。');
  }
@@ -359,51 +363,51 @@ function renderPointPopup(){
  const infoKey=[state.probe,state.ang,state.q,state.shell,state.mode,state.a,state.thick].join('|');
  if(infoKey===lastPointInfoKey){return;}
  lastPointInfoKey=infoKey;popup.hidden=false;
- const r=state.probe,aa=state.a,bb=b(),q=state.q,qShell=shellCharge(),qOuter=outerCharge();
+ const r=state.probe,aa=state.a,bb=b(),q=state.q,qOuter=outerCharge();
  const z=region(),val=radial(r), rr=r.toFixed(1),meter=(r/100).toFixed(3),fmtE=(v)=>fmt(v,2)+' kV/m';
- const shellLabel='Q<sub>殼</sub>',encLabel='Q<sub>包</sub>',shellSym=shellSymbol(),outerSym=outerSymbol();
+ const encLabel='Q<sub>包</sub>',shellSym=shellSymbol(),outerSym=outerSymbol();
  const set=(id,v)=>$(id).innerHTML=v;
  let place,local,enc,E,expression,numeric,tip='r 為測量點到球心的距離；正的 Eᵣ 代表向外，負的 Eᵣ 代表向內。';
  const calcNumerator=(n)=>'('+fmt(n)+' × 10<sup>−9</sup> C)';
  const evalLine=(n,dis)=>' = (8.988 × 10<sup>9</sup>) × '+calcNumerator(n)+' / ('+dis+' m)<sup>2</sup><br> = '+fmtE(K*n/(r*r));
  if(z==='center'||z==='centerZero'){
-  place='球心 · r = 0';local='Q = '+fmt(q)+' nC';enc='r = 0 無有限高斯球面';
+  place='球心點電荷 · r = 0';local='Q（'+fmt(q)+' nC）';enc='r = 0：高斯面退化，不套用高斯定律';
   E=z==='center'?'無定義':'0 kV/m';expression=z==='center'?'E<sub>r</sub>(0) 無定義':'Q = 0，E<sub>r</sub>(0) = 0';
   numeric=z==='center'?'不能將 r = 0 代入 kQ/r²。':'中心未放置點電荷，空腔內 E = 0。';
   tip='理想點電荷位置的電場無定義（Q ≠ 0）。';
  }else if(z==='cavity'){
-  place='空腔 · r = '+rr+' cm';local='0（非球心位置）';enc=encLabel+' = Q = '+fmt(q)+' nC';
+  place='空腔 · r = '+rr+' cm';local='0（此處沒有局部電荷）';enc=encLabel+' = Q = '+fmt(q)+' nC';
   E=fmtE(val);expression='E<sub>r</sub> = kQ / r<sup>2</sup>';
   numeric=evalLine(q,meter);
  }else if(z==='metal'){
-  place='金屬內 · r = '+rr+' cm';local='0（導體內部）';enc=encLabel+' = Q + (−Q) = 0';
+  place='金屬內 · r = '+rr+' cm';local='0（靜電平衡的導體內部）';enc=encLabel+' = Q + (−Q) = 0';
   E='0 kV/m';expression='E<sub>r</sub> = k[Q + (−Q)] / r<sup>2</sup> = 0';
   numeric='= k × 0 / ('+meter+' m)<sup>2</sup> = 0 kV/m';
  }else if(z==='outside'){
-  place='球殼外 · r = '+rr+' cm';local='0（球殼外空間）';
+  place='球殼外 · r = '+rr+' cm';local='0（此處沒有局部電荷）';
   enc=encLabel+' = '+algebraOuter()+' = '+fmt(qOuter)+' nC';E=fmtE(val);
-  expression='E<sub>r</sub> = k[Q + ('+shellSym+')] / r<sup>2</sup> = k'+outerSym+' / r<sup>2</sup>';
+  expression='E<sub>r</sub> = k[Q + ('+shellSym+')] / r<sup>2</sup> = k('+outerSym+') / r<sup>2</sup>';
   numeric=evalLine(qOuter,meter);
   if(state.mode==='grounded')tip='接地條件：Q<sub>殼</sub> = −Q，所以 Q<sub>包</sub> = 0，外部 E = 0。';
  }else if(z==='inner'){
   const ein=K*q/(aa*aa);
-  place='內表面 · r = a = '+rr+' cm';local='內表面總電荷 −Q = '+fmt(-q)+' nC';
+  place='內表面 · r = a = '+rr+' cm';local='−Q（'+fmt(-q)+' nC，整個內表面）';
   enc=encLabel+'(a⁻) = Q；'+encLabel+'(a⁺) = 0';
-  E='空腔側 '+fmtE(ein)+'；金屬側 0';
+  E='<span class="surface-e">空腔側 E(a⁻)：'+fmtE(ein)+'</span><span class="surface-e">金屬側 E(a⁺)：0 kV/m</span>'; 
   expression='E<sub>r</sub>(a⁻) = kQ/a<sup>2</sup><br>E<sub>r</sub>(a⁺) = 0';
-  numeric='= '+fmtE(ein)+'（空腔側）；0（導體側）';
-  tip='表面兩側電場有跳變；這裡的 −Q 指整個內表面的總電荷。';
+  numeric='E(a⁻) = k × '+fmt(q)+' nC / ('+aa+' cm)² = '+fmtE(ein)+'<br>E(a⁺) = 0 kV/m';
+  tip='內表面整層感應電荷為 −Q，不是單一微小位置的點電荷。理想表面電場不連續，因此分列空腔側與金屬側。';
  }else{
   const eout=K*qOuter/(bb*bb);
-  place='外表面 · r = b = '+rr+' cm';local='外表面總電荷 '+outerSym+' = '+fmt(qOuter)+' nC';
+  place='外表面 · r = b = '+rr+' cm';local=outerSym+'（'+fmt(qOuter)+' nC，整個外表面）';
   enc=encLabel+'(b⁻) = 0；'+encLabel+'(b⁺) = '+algebraOuter();
-  E='金屬側 0；外側 '+fmtE(eout);
-  expression='E<sub>r</sub>(b⁻) = 0<br>E<sub>r</sub>(b⁺) = k'+outerSym+' / b<sup>2</sup>';
-  numeric='= 0（導體側）；'+fmtE(eout)+'（外側）';
-  tip='表面兩側電場有跳變；這裡指整個外表面的總電荷。';
+  E='<span class="surface-e">金屬側 E(b⁻)：0 kV/m</span><span class="surface-e">外部側 E(b⁺)：'+fmtE(eout)+'</span>'; 
+  expression='E<sub>r</sub>(b⁻) = 0<br>E<sub>r</sub>(b⁺) = k('+outerSym+') / b<sup>2</sup>';
+  numeric='E(b⁻) = 0 kV/m<br>E(b⁺) = k × '+fmt(qOuter)+' nC / ('+bb+' cm)² = '+fmtE(eout);
+  tip='外表面整層電荷為 '+outerSym+'，不是單一微小位置的點電荷。理想表面電場分列金屬側與外部側。';
  }
  $('pointPlace').textContent=place;
- set('pointLocal',local);set('pointShell',shellLabel+' = '+shellSym+' ('+fmt(qShell)+' nC)');set('pointEnclosed',enc);set('pointField',E);
+ set('pointLocal',local);set('pointEnclosed',enc);set('pointField',E);
  set('pointFormula',expression);set('pointNumeric',numeric);$('pointTip').textContent=tip;
  placePointPopup();
 }
@@ -459,10 +463,22 @@ function pointFromEvent(ev){
          y:(ev.clientY-rect.top)*scene.height/rect.height,
          tolerance:12*scene.width/rect.width}; // 12 screen pixels for click-again detection
 }
+// Snap clicks to visibly drawn charge and surface boundaries. The tolerance is in
+// canvas pixels and is limited by the metal thickness so inner/outer surfaces
+// cannot accidentally be selected together on thin shells.
+function hitTarget(x,y){
+ const dx=x-CX,dy=y-CY,rPx=Math.hypot(dx,dy),ra=state.a*SCALE,rb=b()*SCALE;
+ const tolerance=Math.min(11,(rb-ra)*.40);
+ const angle=rPx>1?Math.atan2(dy,dx):state.ang;
+ if(rPx<=21) return {radius:0,zone:'center',angle};
+ if(Math.abs(rPx-ra)<=tolerance) return {radius:state.a,zone:'inner',angle};
+ if(Math.abs(rPx-rb)<=tolerance) return {radius:b(),zone:'outer',angle};
+ return {radius:Math.round(Math.max(0,Math.min(42,rPx/SCALE))*10)/10,zone:'other',angle};
+}
 function selectPoint(ev){
- const {x,y}=pointFromEvent(ev),dx=x-CX,dy=y-CY;
- state.probe=Math.round(Math.max(0,Math.min(42,Math.hypot(dx,dy)/SCALE))*10)/10;
- if(Math.hypot(dx,dy)>1)state.ang=Math.atan2(dy,dx);
+ const {x,y}=pointFromEvent(ev),hit=hitTarget(x,y);
+ state.probe=hit.radius;
+ state.ang=hit.angle;
  hasPointSelection=true;draw();
 }
 let pointerOrigin=null,closedOnDown=false;
@@ -470,7 +486,13 @@ scene.addEventListener('pointerdown',ev=>{
  const pos=pointFromEvent(ev);
  const oldX=CX+state.probe*SCALE*Math.cos(state.ang);
  const oldY=CY+state.probe*SCALE*Math.sin(state.ang);
- const clickedSame=hasPointSelection&&Math.hypot(pos.x-oldX,pos.y-oldY)<=pos.tolerance;
+ const newHit=hitTarget(pos.x,pos.y);
+ // Any click within the center charge icon selects the same physical source;
+ // otherwise compare the chosen surface point or free-space probe position.
+ const clickedSame=hasPointSelection&&(
+   ((region()==='center'||region()==='centerZero')&&newHit.zone==='center') ||
+   (Math.hypot(pos.x-oldX,pos.y-oldY)<=pos.tolerance)
+ );
  pointerDown=true;pointerOrigin=pos;closedOnDown=clickedSame;
  scene.setPointerCapture(ev.pointerId);
  if(clickedSame){hasPointSelection=false;draw();}
