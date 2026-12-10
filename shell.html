@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金屬球殼內中心電荷 Q｜電場與感應電荷互動動畫</title>
+<style>
+:root { color-scheme:dark; --bg:#070f1c;--panel:#101d31;--panel2:#112239;--line:#29425b;--white:#eaf5ff;--muted:#9bb2c8;--cyan:#76ddf6;--gold:#ffcd83;--violet:#c4a7ff;--red:#ff8a88; }
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1a324d 0%,#091526 46%,#07101d 100%);color:var(--white);font-family:system-ui,-apple-system,'Noto Sans TC','Microsoft JhengHei',sans-serif}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.app{max-width:1500px;margin:auto;padding:24px 24px 46px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px} .kicker{font-size:11px;letter-spacing:.19em;font-weight:800;color:#79dcf6;margin:0 0 7px}h1{font-size:clamp(24px,2.6vw,34px);line-height:1.25;margin:0}header p{color:var(--muted);font-size:14px;line-height:1.65;margin:9px 0 0}.tag{background:#102d3c;border:1px solid #367083;border-radius:25px;padding:8px 13px;font-size:12px;color:#b8eaf4}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 337px;gap:17px;align-items:start}.left-stack{display:flex;flex-direction:column;gap:17px;min-width:0}.pane{background:linear-gradient(160deg,#13243a,#0c182a);border:1px solid #263a52;border-radius:18px;overflow:hidden;box-shadow:0 15px 38px #0002}.canvas-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 17px;border-bottom:1px solid #263c51}.bar-title{font-size:13px;font-weight:750;color:#c8e7fb}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:#b4cfe1}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.legend .i{background:var(--cyan)}.legend .o{background:var(--gold)}.legend .g{background:var(--violet)}
+.visual-wrap{background:#081a2c;position:relative}canvas{display:block;width:100%;height:auto;touch-action:none}#scene{aspect-ratio:900/600}.note{position:absolute;bottom:13px;left:14px;background:#091b2bd9;border:1px solid #2a4b61;border-radius:8px;color:#bfd4e1;font-size:11px;padding:7px 10px;pointer-events:none;line-height:1.5;max-width:85%}.playbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:13px 15px;border-top:1px solid #263a52}.btn{border:1px solid #395c75;color:#d5e9f7;background:#163047;padding:9px 12px;border-radius:9px;font-size:13px;min-height:38px}.btn:hover{background:#22435a}.btn.primary{color:#062333;background:#7be0f4;border-color:#7be0f4;font-weight:750}.btn.primary:hover{background:#b3f2fc}.state{margin-left:auto;font-size:12px;color:#aac1d1;white-space:nowrap}.side{padding:17px;display:flex;flex-direction:column;gap:15px}.side h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px;line-height:1.6}.block{border-top:1px solid #294257;padding-top:15px}.title-row{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;color:#d8ecfa;font-size:13px}.slider{margin-bottom:14px}.slider:last-child{margin-bottom:0}.slider label{display:flex;justify-content:space-between;color:#cce0ef;font-size:13px;gap:10px;margin-bottom:9px}.slider output{color:#85e6f5;min-width:86px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:6px;border-radius:15px;background:#33546e;cursor:pointer}input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;border:3px solid #d9fcff;background:#66cfe7}input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;border:3px solid #d9fcff;background:#66cfe7}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#081626;border:1px solid #2b445b;padding:4px;border-radius:11px}.picks button{border:0;background:transparent;color:#9eb5c6;border-radius:8px;padding:9px 4px;font-size:12px}.picks button.selected{background:#255168;color:#fff;font-weight:700}.presets{display:flex;gap:7px;flex-wrap:wrap}.presets .btn{font-size:11px;min-height:32px;padding:6px 10px}.switch{display:flex;gap:9px;align-items:center;color:#bdd5e5;font-size:12px;margin-bottom:10px;cursor:pointer}.switch input{accent-color:#83dcf1;width:15px;height:15px}.switch:last-child{margin:0}.numrow{display:flex;align-items:center;gap:10px;margin-top:8px}.numrow label{font-size:12px;color:#b6d0df;white-space:nowrap}.numinput{width:110px;background:#0a1c2d;border:1px solid #35506a;color:#e7f5ff;border-radius:9px;padding:8px 10px;font-size:13px}.numinput:disabled{opacity:.5}
+.readings{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:#091e32;border:1px solid #28445a;border-radius:10px;padding:11px 10px;min-width:0}.metric small{display:block;font-size:11px;color:#91b0c6;margin-bottom:5px}.metric strong{font-size:18px;font-weight:800;color:#d3f6ff;font-variant-numeric:tabular-nums;line-height:1.45;overflow-wrap:anywhere}.metric strong.gold{color:var(--gold)}.metric strong.red{color:var(--red)}.region{padding:10px 12px;background:#0a2939;border:1px solid #2d5965;border-radius:10px;color:#b9edf4;font-size:12px;line-height:1.55;margin:0 0 10px}
+.graphs{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:0}.graph-card{padding:16px 14px 10px}.graph-head{display:flex;flex-wrap:wrap;gap:7px;justify-content:space-between;align-items:baseline;padding:0 6px}.graph-head h2{margin:0;font-size:15px}.graph-head span{font-size:11px;color:#8faec3}.graph-canvas{aspect-ratio:700/290}
+.explain{display:grid;grid-template-columns:1.1fr 1fr;gap:17px;margin-top:17px}.explain .pane{padding:20px 22px}.explain h2{font-size:16px;margin:0 0 10px}.explain p{color:#b1cadb;font-size:13px;line-height:1.85;margin:5px 0}.formula{font-family:system-ui,sans-serif;color:#d6f9ff!important;font-size:15px!important;font-weight:700;margin-bottom:12px!important}.equations{display:grid;gap:8px;margin-top:13px}.equation{padding:8px 10px;background:#0b2538;border:1px solid #28465d;border-radius:9px;font-size:13px;color:#c6e2f4}.equation b{color:#92e3f4}
+@media(max-width:1080px){.main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side h2,.side>.muted,.side>.block:last-child{grid-column:1/-1}.side>.block{border-top:1px solid #294257}.state{margin-left:auto}}
+@media(max-width:690px){.app{padding:15px 10px 28px}.pane{border-radius:13px}.side{display:flex}.graphs,.explain{grid-template-columns:1fr}.legend{gap:10px}.canvas-bar{padding:12px}.playbar{padding:10px}.state{width:100%;margin:0}.note{font-size:10px;max-width:95%}.graph-card{padding:13px 7px 8px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+.field-formula{margin-top:12px;padding:13px 12px;background:linear-gradient(140deg,#0e2a3e,#0b2134);border:1px solid #37657a;border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.field-formula .formula-heading{font-size:13px;font-weight:750;color:#d9f5ff;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.field-formula .formula-heading span{font-weight:500;font-size:11px;color:#9bbdd0}
+.field-formula .math-line{color:#e6f8ff;line-height:1.75;font-size:14px;overflow-wrap:anywhere}
+.field-formula .math-line.highlight{font-size:15px;color:#96eaf9;font-weight:750}
+.field-formula .math-line.derived{color:#ffe0af;font-weight:700}
+.field-formula .formula-detail{padding:8px 10px;border-radius:8px;background:#081b2c;border:1px solid #24465c;font-size:12px;color:#b9d5e4;line-height:1.75;overflow-wrap:anywhere}
+.field-formula .formula-result{color:#e7f9ff;font-size:13px;font-weight:700;line-height:1.65;overflow-wrap:anywhere}
+.field-formula .formula-foot{color:#9abaca;font-size:11px;line-height:1.55}
+.field-formula sup,.field-formula sub{font-size:74%}
+
+/* Selected-point readout: floats next to the clicked coordinate, not in a separate panel. */
+.point-popup{position:fixed;z-index:120;width:390px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:17px 18px;overflow:auto;pointer-events:none;background:rgba(7,24,39,.97);border:1px solid #6bb5d0;border-radius:13px;box-shadow:0 12px 34px rgba(0,0,0,.50),inset 0 0 0 1px rgba(171,238,253,.09);font-size:16px;line-height:1.65;color:#e7f7ff;backdrop-filter:blur(8px)}
+.point-popup[hidden]{display:none!important}
+.point-title{display:flex;justify-content:space-between;gap:7px;align-items:baseline;border-bottom:1px solid #315b72;padding-bottom:9px;margin-bottom:9px;color:#8eeafa;font-size:19px;font-weight:800}
+.point-title small{color:#b4d3e4;font-size:14px;font-weight:500;text-align:right}
+.point-row{display:grid;grid-template-columns:113px minmax(0,1fr);gap:8px;padding:5px 0;align-items:baseline}
+.point-row span{color:#a6c3d5}.point-row b{color:#f6fbff;overflow-wrap:anywhere;font-weight:700}
+.point-row .point-e{color:#ffdc9d}
+.point-math{margin-top:10px;border-top:1px solid #315b72;padding-top:10px;line-height:1.75;font-size:17px}
+.point-math strong{color:#8decfa;font-size:18px}.point-math div{overflow-wrap:anywhere}
+.point-math .point-numeric{color:#ffe0a8;font-size:16px}
+.point-tip{color:#9dbbcb;font-size:13px;line-height:1.55;margin-top:8px}
+.point-popup sub,.point-popup sup{font-size:75%}
+@media(max-width:690px){.point-popup{position:static;width:auto;max-width:none;max-height:none;margin:8px;padding:13px 14px;font-size:14px;line-height:1.55;border-radius:10px;pointer-events:auto}.point-title{font-size:17px;padding-bottom:7px;margin-bottom:7px}.point-title small{font-size:12px}.point-row{grid-template-columns:102px minmax(0,1fr);gap:6px;padding:4px 0}.point-math{padding-top:9px;margin-top:9px;font-size:15px;line-height:1.6}.point-math strong{font-size:16px}.point-math .point-numeric{font-size:14px}.point-tip{font-size:12px}.visual-wrap .note{display:none}}
+</style></head>
+<body><div class="app">
+<header><div><div class="kicker">INTERACTIVE PHYSICS LAB · ELECTROSTATICS</div><h1>金屬球殼與中心點電荷 Q</h1><p>觀察導體靜電平衡、球殼內外表面電荷分布，以及任意半徑的電場與高斯定律。</p></div><span class="tag">高中物理 · 電場／靜電感應</span></header>
+<section class="main">
+ <div class="left-stack">
+ <div class="pane">
+  <div class="canvas-bar"><div class="bar-title">球殼剖面示意 · 滑鼠點擊任一位置顯示該處數值</div><div class="legend"><span><i class="i"></i>空腔電場</span><span><i class="o"></i>球殼外電場</span><span><i class="g"></i>高斯球面</span></div></div>
+  <div class="visual-wrap"><canvas id="scene" width="900" height="600" aria-label="同心金屬球殼剖面，中心有點電荷Q，內外表面顯示感應電荷，電場線與高斯測量球面"></canvas>
+  <aside class="point-popup" id="pointPopup" hidden aria-label="所選位置電場及電荷計算">
+   <div class="point-title"><span>測量點 P</span><small id="pointPlace">r = 7 cm</small></div>
+   <div class="point-row"><span>該處電荷</span><b id="pointLocal"></b></div>
+   <div class="point-row"><span>殼層電荷</span><b id="pointShell"></b></div>
+   <div class="point-row"><span>高斯面 Q<sub>包</sub></span><b id="pointEnclosed"></b></div>
+   <div class="point-row"><span>電場 E<sub>r</sub></span><b class="point-e" id="pointField"></b></div>
+   <div class="point-math"><strong>電場算式</strong><div>E<sub>r</sub>(r) = kQ<sub>包</sub>(r) / r<sup>2</sup></div><div id="pointFormula"></div><div class="point-numeric" id="pointNumeric"></div></div>
+   <div class="point-tip" id="pointTip"></div>
+  </aside><span class="note">點擊位置右側顯示電場與公式；同一位置再點一次即可關閉。</span></div>
+  <div class="playbar"><button id="play" class="btn primary" type="button">❚❚ 暫停</button><button id="reset" class="btn" type="button">↺ 重設</button><span id="animState" class="state">點擊球殼剖面任一位置可顯示該處的電場與包圍電荷</span></div>
+ </div>
+<section class="graphs">
+ <div class="pane graph-card"><div class="graph-head"><h2>徑向電場 Eᵣ(r)</h2><span>正值向外 · 負值向內 · 單位 kV/m</span></div><canvas id="eChart" class="graph-canvas" width="700" height="290" aria-label="徑向電場和半徑關係圖"></canvas></div>
+ <div class="pane graph-card"><div class="graph-head"><h2>高斯球面包圍的淨電荷 Q包(r)</h2><span>階梯圖 · 單位 nC</span></div><canvas id="qChart" class="graph-canvas" width="700" height="290" aria-label="高斯面內總電荷和半徑關係圖"></canvas></div>
+</section>
+ </div>
+ <aside class="pane side">
+  <h2>實驗設定</h2><div class="muted">預設為不帶電的孤立金屬球殼，中心放置 +4 nC 點電荷。可直接設定球殼淨電荷 Q<sub>殼</sub> = nQ（n 為倍數）。</div>
+  <div><div class="title-row">導體邊界條件</div><div class="picks" id="modeGroup"><button data-mode="isolated" class="selected" type="button">孤立金屬球殼</button><button data-mode="grounded" type="button">接地金屬球殼</button></div><p id="modeHint" class="muted" style="margin:8px 0 0">孤立：可設定 Q殼 = nQ，n 是中心電荷 Q 的倍數。</p></div>
+  <div class="block">
+   <div class="slider"><label for="q">中心電荷 Q <output id="qOut">+4.0 nC</output></label><input id="q" type="range" min="-8" max="8" value="4" step="0.5"></div>
+   <div class="slider"><label for="shell">球殼淨電荷 Q<sub>殼</sub> = nQ <output id="shellOut">0Q（0.0 nC）</output></label><input id="shell" type="range" min="-8" max="8" value="0" step="0.25"><div class="numrow"><label for="shellNum">輸入倍數 n</label><input id="shellNum" class="numinput" type="number" min="-8" max="8" step="any" value="0"><span class="muted">Q<sub>殼</sub> = nQ</span></div><p class="muted" style="margin:8px 0 0">例如 n = −2 表示球殼電荷為 −2Q，實際 nC 數值會跟著 Q 改變。若 Q = 0，此模式的球殼電荷也為 0。</p></div>
+   <div class="slider"><label for="a">空腔半徑 a <output id="aOut">13 cm</output></label><input id="a" type="range" min="8" max="20" value="13" step="1"></div>
+   <div class="slider"><label for="thick">金屬厚度 b − a <output id="thickOut">6 cm</output></label><input id="thick" type="range" min="3" max="9" value="6" step="1"></div>
+  </div>
+  <div class="block"><div class="title-row">點擊測量結果</div>
+   <p class="muted" style="margin:0 0 10px">點擊圖上的任意位置，數值與公式會出現在測量點 P 旁。</p>
+   <div class="slider"><label for="probe">距球心 r <output id="probeOut">7.0 cm</output></label><input id="probe" type="range" min="0" max="42" value="7" step="0.1"></div>
+   <p id="region" class="region">空腔內：電場由中心點電荷產生。</p>
+   <div class="readings"><div class="metric"><small>當地電場 Eᵣ</small><strong id="field">+7.34 kV/m</strong></div><div class="metric"><small>電場方向</small><strong id="direction">向外 →</strong></div><div class="metric"><small>高斯球面內淨電荷</small><strong id="qenc">+4.0 nC</strong></div><div class="metric"><small>所在區域</small><strong id="zone">空腔</strong></div></div>
+   <div class="field-formula" aria-live="off" aria-label="目前點擊位置的高斯定律與電場公式">
+    <div class="formula-heading">該位置的電場公式 <span id="formulaStatus">空腔 · r = 7.0 cm</span></div>
+    <div class="math-line">通式：E<sub>r</sub>(r) = kQ<sub>包</sub>(r) / r<sup>2</sup></div>
+    <div class="formula-foot">Q 是球心電荷；Q<sub>殼</sub> = nQ 是金屬球殼淨電荷；n 為可設定的倍數；Q<sub>包</sub>(r) 是半徑 r 的高斯球面包圍淨電荷；k = 1/(4πε<sub>0</sub>)。</div>
+    <div class="math-line highlight" id="formulaEnclosed">Q<sub>包</sub>(r) = Q</div>
+    <div class="math-line derived" id="formulaSymbol">E<sub>r</sub>(r) = kQ / r<sup>2</sup></div>
+    <div class="formula-detail" id="formulaExpansion">Q<sub>包</sub> = Q</div>
+    <div class="formula-result" id="formulaEval">E<sub>r</sub>(r) = +7.34 kV/m</div>
+   </div>
+  </div>
+  <div class="block"><div class="title-row">金屬表面電荷</div><div class="readings"><div class="metric"><small>內表面總電荷</small><strong id="qin" class="red">−4.0 nC</strong></div><div class="metric"><small>外表面總電荷</small><strong id="qout" class="gold">+4.0 nC</strong></div><div class="metric"><small>內表面 σₐ</small><strong id="sigIn">−0.0188 μC/m²</strong></div><div class="metric"><small>外表面 σᵦ</small><strong id="sigOut" class="gold">+0.00882 μC/m²</strong></div></div><p class="muted" style="margin-bottom:0">圖上的 + / − 是表面電荷的符號示意，不代表真實電子顆數。</p></div>
+  <div class="block"><div class="title-row">視覺化選項</div><label class="switch"><input type="checkbox" id="fieldLines" checked>電場線與方向動畫</label><label class="switch"><input type="checkbox" id="charges" checked>內外表面電荷</label><label class="switch"><input type="checkbox" id="gauss" checked>高斯球面與測量探針</label><div class="presets"><button class="btn" id="presetPlus">+Q／中性殼</button><button class="btn" id="presetMinus">−Q／中性殼</button><button class="btn" id="presetGround">+Q／接地殼</button></div></div>
+ </aside>
+</section>
+
+<section class="explain">
+ <div class="pane"><h2>三個區域的物理結果</h2>
+  <p>中心電荷 Q 位於球形空腔正中心，因球對稱與導體靜電平衡，<b>內表面均勻感應 −Q</b>；若是孤立球殼，殼層淨電荷設定為 <b>Q<sub>殼</sub> = nQ</b>，<b>外表面均勻分布 (1 + n)Q</b>。金屬內部電場恆為零。</p>
+  <p><b>高斯定律：</b>Eᵣ(r) = kQ<sub>包</sub>(r) / r²，其中 Q 為球心電荷，Q<sub>包</sub>(r) 是高斯球面內淨電荷；<b>不要把兩者視為在所有區域都相同</b>。</p>
+  <div class="equations"><div class="equation">空腔 <b>0 &lt; r &lt; a</b>：Eᵣ = kQ / r²</div><div class="equation">金屬 <b>a &lt; r &lt; b</b>：Eᵣ = 0</div><div class="equation">外部 <b>r &gt; b</b>：Eᵣ = k(1 + n)Q / r²（孤立，Q<sub>殼</sub> = nQ）</div><div class="equation">接地球殼：外表面電荷 = 0，故 <b>r &gt; b 時 Eᵣ = 0</b></div></div>
+ </div>
+ <div class="pane"><h2>教學提醒</h2><p>此圖是三維球殼的<b>二維剖面示意</b>；真正的電荷是均勻分布在內外兩個<b>球面</b>，不是只分布在畫出的圓周上。</p>
+ <p>圖表顯示的是<b>帶符號的徑向電場</b>，不是電場大小；中央 Q 為負時，Eᵣ 為負代表指向球心。r = 0 的點電荷電場無定義；理想表面 r = a 或 b 處電場有不連續跳變，畫面會顯示兩側的極限值。</p>
+ <p><b>滑鼠點擊或手動選擇半徑可查看各區域公式；移動光點僅標示電場方向，所有電荷分布皆為靜電平衡狀態</b>，不是模擬電子感應的真實暫態過程。電場圖從 r = 4 cm 繪起，以免中心奇點壓縮其餘數值。</p>
+ </div>
+</section>
+</div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), scene=$('scene'),ctx=scene.getContext('2d'), ec=$('eChart').getContext('2d'),qc=$('qChart').getContext('2d');
+const CW=900,CH=600,CX=438,CY=306,RMAX=42,SCALE=6.5,K=89.8755178737; // E in kV/m when q in nC, r in cm
+const state={q:4,shell:0,a:13,thick:6,probe:7,mode:'isolated',playing:true,ang:-0.48,elapsed:0,fieldLines:true,charges:true,gauss:true};
+let last=0, pointerDown=false;
+const b=()=>state.a+state.thick;
+const shellMultiple=()=>state.mode==='grounded'?-1:state.shell;
+const shellCharge=()=>shellMultiple()*state.q;
+const trimNum=v=>(Math.abs(v)<1e-10?'0':Number(v.toFixed(3)).toString()).replace('-', '−');
+const multipleQ=n=>Math.abs(n)<1e-10?'0':Math.abs(n-1)<1e-10?'Q':Math.abs(n+1)<1e-10?'−Q':trimNum(n)+'Q';
+const shellSymbol=()=>multipleQ(shellMultiple());
+const outerSymbol=()=>multipleQ(1+shellMultiple());
+const algebraOuter=()=> 'Q + ('+shellSymbol()+') = '+outerSymbol();
+const outerCharge=()=>state.q+shellCharge();
+const fmt=(n,dec=1,sign=true)=> (Math.abs(n)<1e-9?(0).toFixed(dec):(sign&&n>0?'+':'')+n.toFixed(dec)).replace('-', '−');
+const tiny=(v)=> (Math.abs(v)<.000001?'0':fmt(v,Math.abs(v)<.01?5:Math.abs(v)<.1?4:3));
+const radial=(r)=>r<=0?(state.q===0?0:NaN):r<state.a-1e-9?K*state.q/(r*r):r>b()+1e-9?K*outerCharge()/(r*r):0;
+const enclosed=(r)=>r<=0?(state.q===0?0:NaN):r<state.a-1e-9?state.q:r>b()+1e-9?outerCharge():0;
+const isA=()=>Math.abs(state.probe-state.a)<.04,isB=()=>Math.abs(state.probe-b())<.04;
+function region(){const r=state.probe;return r===0?(state.q===0?'centerZero':'center'):isA()?'inner':isB()?'outer':r<state.a?'cavity':r<b()?'metal':'outside';}
+function setButtons(){document.querySelectorAll('#modeGroup button').forEach(btn=>{let on=btn.dataset.mode===state.mode;btn.classList.toggle('selected',on);btn.setAttribute('aria-pressed',on?'true':'false');});}
+function syncControls(){for(const key of ['q','shell','a','thick','probe']) $(key).value=key==='shell'?shellMultiple():state[key]; if(document.activeElement!==$('shellNum')) $('shellNum').value=shellMultiple(); $('shell').disabled=state.mode==='grounded';$('shell').style.opacity=state.mode==='grounded'?.45:1; $('shellNum').disabled=state.mode==='grounded';
+ $('qOut').textContent=fmt(state.q)+' nC';$('shellOut').textContent=(state.mode==='grounded'?'接地：':'')+shellSymbol()+'（'+fmt(shellCharge())+' nC）';
+ $('aOut').textContent=state.a+' cm';$('thickOut').textContent=state.thick+' cm';$('probeOut').textContent=state.probe.toFixed(1)+' cm';
+ $('modeHint').textContent=state.mode==='grounded'?'接地：球殼以接地線連至大地，Q殼 = −Q，外表面淨電荷為 0。':'孤立：Q殼 = nQ，輸入倍數 n 即可調整。'; setButtons();
+ $('play').textContent=state.playing?'❚❚ 暫停':'▶ 播放';
+ $('animState').textContent=state.playing?'滑鼠點擊位置旁會顯示電荷、電場與公式':'方向光點動畫已暫停';
+ $('qin').textContent='−Q（'+fmt(-state.q)+' nC）';$('qout').textContent=outerSymbol()+'（'+fmt(outerCharge())+' nC）';
+ $('sigIn').textContent=tiny(-10*state.q/(4*Math.PI*state.a**2))+' μC/m²';$('sigOut').textContent=tiny(10*outerCharge()/(4*Math.PI*b()**2))+' μC/m²';
+ const zone=region(),r=state.probe,rs=r.toFixed(1),v=radial(r);let ztxt,dir,fval,qval,msg;
+ if(zone==='center'){
+   ztxt='球心';dir='無定義';fval='無定義';qval='—';msg='r = 0 是理想點電荷所在處，該處電場無定義；可點擊球心以外任意位置。';
+ }else if(zone==='centerZero'){
+   ztxt='球心';dir='無電場';fval='0.00';qval='0.0';msg='中心電荷 Q = 0 時，球形空腔內的電場為零，包括球心。';
+ }else if(zone==='inner'){
+   ztxt='內表面';dir='兩側不同';fval=fmt(K*state.q/(state.a*state.a),2)+' → 0';qval=fmt(state.q)+' → 0';msg='r = a：空腔側電場與金屬側電場有跳變；表面本身不取單一數值。';
+ }else if(zone==='outer'){
+   ztxt='外表面';dir='兩側不同';fval='0 → '+fmt(K*outerCharge()/(b()*b()),2);qval='0 → '+fmt(outerCharge());msg='r = b：金屬側電場為零，外部側由整體淨電荷決定。';
+ }else{
+   ztxt=zone==='cavity'?'空腔':zone==='metal'?'金屬內':'球殼外';
+   dir=Math.abs(v)<1e-10?'無電場':v>0?'徑向向外':'徑向向內';
+   fval=fmt(v,Math.abs(v)>10?1:3);qval=fmt(enclosed(r));
+   msg=zone==='cavity'?'空腔：Eᵣ = kQ/r²，電場方向取決於 Q 的正負。':zone==='metal'?'金屬導體：靜電平衡時電場為零，包圍的淨電荷也為零。':'球殼外：Q包 = Q + nQ = (1+n)Q，電場由此淨電荷決定。';
+ }
+ $('field').textContent=fval+(zone==='center'?'':' kV/m');$('direction').textContent=dir;$('qenc').textContent=qval+(zone==='center'?'':' nC');$('zone').textContent=ztxt;$('region').textContent=msg;
+ $('field').style.fontSize=(zone==='inner'||zone==='outer')?'13px':'18px';$('qenc').style.fontSize=(zone==='inner'||zone==='outer')?'15px':'18px';
+ updateFormula(zone);
+}
+
+let lastFormulaKey='';
+function updateFormula(zone){
+ const formulaKey=[zone,state.probe,state.a,state.thick,state.q,state.shell,state.mode].join('|');
+ if(formulaKey===lastFormulaKey)return;
+ lastFormulaKey=formulaKey;
+ const r=state.probe, a=state.a,bb=b(),q=state.q,outer=outerCharge();
+ const grounded=state.mode==='grounded';
+ const roundR=r.toFixed(1),meters=(r/100).toFixed(3);
+ const qouterSymbol=algebraOuter();
+ const qouterStep='Q + (−Q) + ['+outerSymbol()+'] = '+outerSymbol();
+ const qouterNumber=fmt(outer)+' nC';
+ const kScientific='8.988 × 10<sup>9</sup>';
+ const unitTerm=number=> '('+fmt(number)+' × 10<sup>−9</sup> C)';
+ const show=(id,str)=>{$(id).innerHTML=str;};
+ const status={center:'球心',centerZero:'球心',cavity:'空腔',inner:'內表面',metal:'金屬內',outer:'外表面',outside:'球殼外'};
+ $('formulaStatus').textContent=status[zone]+' · r = '+roundR+' cm';
+ if(zone==='center'){
+   show('formulaEnclosed','r = 0：高斯球面半徑不可再縮小成非零面積');
+   show('formulaSymbol','E<sub>r</sub>(0) 無定義');
+   show('formulaExpansion','此處就是理想點電荷 Q 的位置；公式 kQ/r² 不可直接代入 r = 0。');
+   show('formulaEval','請點擊球心以外的位置，以查看 E<sub>r</sub>(r)。');
+   return;
+ }
+ if(zone==='centerZero'){
+   show('formulaEnclosed','Q<sub>包</sub>(r) = Q = 0（r &gt; 0）');
+   show('formulaSymbol','E<sub>r</sub>(0) = 0');
+   show('formulaExpansion','中心點電荷 Q = 0，球形空腔內不會產生電場。');
+   show('formulaEval','球心電場：0 kV/m。');
+ }else if(zone==='cavity'){
+   show('formulaEnclosed','Q<sub>包</sub>(r) = Q');
+   show('formulaSymbol','E<sub>r</sub>(r) = kQ / r<sup>2</sup>');
+   show('formulaExpansion','包圍淨電荷：Q<sub>包</sub> = Q = '+fmt(q)+' nC；r = '+roundR+' cm = '+meters+' m。');
+   show('formulaEval','E<sub>r</sub> = '+kScientific+' × '+unitTerm(q)+' / ('+meters+' m)<sup>2</sup><div>＝ '+fmt(radial(r),2)+' kV/m</div>');
+ }else if(zone==='metal'){
+   show('formulaEnclosed','Q<sub>包</sub>(r) = Q + (−Q) = 0');
+   show('formulaSymbol','E<sub>r</sub>(r) = k · 0 / r<sup>2</sup> = 0');
+   show('formulaExpansion','包圍淨電荷：'+fmt(q)+' + ('+fmt(-q)+') = 0 nC；r = '+roundR+' cm。');
+   show('formulaEval','金屬靜電平衡：E<sub>r</sub> = 0 kV/m。');
+ }else if(zone==='outside'){
+   show('formulaEnclosed','Q<sub>包</sub>(r) = '+qouterSymbol);
+   show('formulaSymbol','E<sub>r</sub>(r) = k[Q + ('+shellSymbol()+')] / r<sup>2</sup> = k'+outerSymbol()+' / r<sup>2</sup>');
+   show('formulaExpansion','包圍淨電荷：'+qouterStep+' = '+qouterNumber+'；r = '+roundR+' cm = '+meters+' m。');
+   show('formulaEval','E<sub>r</sub> = '+kScientific+' × '+unitTerm(outer)+' / ('+meters+' m)<sup>2</sup><div>＝ '+fmt(radial(r),2)+' kV/m</div>');
+ }else if(zone==='inner'){
+   const ein=K*q/(a*a);
+   show('formulaEnclosed','Q<sub>包</sub>(a<sup>−</sup>) = Q；Q<sub>包</sub>(a<sup>+</sup>) = Q − Q = 0');
+   show('formulaSymbol','E<sub>r</sub>(a<sup>−</sup>) = kQ/a<sup>2</sup>；E<sub>r</sub>(a<sup>+</sup>) = 0');
+   show('formulaExpansion','從空腔側往金屬側跨越內表面時，感應表面電荷為 −Q。');
+   show('formulaEval','空腔側：'+fmt(ein,2)+' kV/m；金屬側：0 kV/m。');
+ }else if(zone==='outer'){
+   const eout=K*outer/(bb*bb);
+   show('formulaEnclosed','Q<sub>包</sub>(b<sup>−</sup>) = 0；Q<sub>包</sub>(b<sup>+</sup>) = '+qouterSymbol);
+   show('formulaSymbol','E<sub>r</sub>(b<sup>−</sup>) = 0；E<sub>r</sub>(b<sup>+</sup>) = k'+outerSymbol()+' / b<sup>2</sup>');
+   show('formulaExpansion','外表面總電荷 = '+outerSymbol()+' = '+qouterNumber+'。');
+   show('formulaEval','金屬側：0 kV/m；外部側：'+fmt(eout,2)+' kV/m。');
+ }
+}
+
+function background(){const grad=ctx.createRadialGradient(CX,CY,25,CX,CY,530);grad.addColorStop(0,'#112c45');grad.addColorStop(.55,'#0b2338');grad.addColorStop(1,'#081526');ctx.fillStyle=grad;ctx.fillRect(0,0,CW,CH);ctx.save();ctx.strokeStyle='#ffffff0b';ctx.lineWidth=.9;for(let x=20;x<CW;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,CH);ctx.stroke()}for(let y=10;y<CH;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(CW,y);ctx.stroke()}ctx.restore();}
+function line(x1,y1,x2,y2,col='#7399ad',w=1){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function ring(x,y,r,col,width=1,dash=[]){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore()}
+function text(str,x,y,col='#cbe3ef',size=14,align='left',weight='500'){ctx.save();ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;ctx.font=`${weight} ${size}px system-ui,'Noto Sans TC',sans-serif`;ctx.fillText(str,x,y);ctx.restore()}
+function metal(){const ra=state.a*SCALE,rb=b()*SCALE;
+ ctx.save();const gd=ctx.createRadialGradient(CX-36,CY-38,ra,CX,CY,rb+22);gd.addColorStop(0,'#94b0be');gd.addColorStop(.42,'#536a81');gd.addColorStop(1,'#a3b9c6');
+ ctx.fillStyle=gd;ctx.beginPath();ctx.arc(CX,CY,rb,0,Math.PI*2);ctx.arc(CX,CY,ra,0,Math.PI*2,true);ctx.fill('evenodd');
+ ctx.beginPath();ctx.arc(CX,CY,rb,0,2*Math.PI);ctx.arc(CX,CY,ra,0,2*Math.PI,true);ctx.clip('evenodd');
+ for(let t=-340;t<340;t+=15) line(CX-320+t,CY-320,CX+320+t,CY+320,'#d4edf714',1);
+ ctx.restore();ring(CX,CY,rb,'#d1dfeaaa',2);ring(CX,CY,ra,'#d0e7f3d0',2);
+ ctx.save();ctx.shadowColor='#2bb7e35a';ctx.shadowBlur=16;ring(CX,CY,ra-4,'#8fd5ec55',4);ctx.restore();
+ text('導體金屬區：E = 0',CW-35,42,'#c5d7e5',15,'right','700');
+}
+// Show a circuit-style grounding wire only in the grounded-conductor mode.
+// The lead touches the metal's OUTER surface, not the cavity or center charge.
+function groundWire(){
+ if(state.mode!=='grounded')return;
+ const rb=b()*SCALE;
+ const x0=CX+rb-2,y0=CY;
+ const x1=766,y1=CY;
+ const y2=439;
+ ctx.save();
+ ctx.lineJoin='round';ctx.lineCap='round';
+ ctx.shadowColor='#72f7d9';ctx.shadowBlur=11;
+ ctx.lineWidth=8;ctx.strokeStyle='rgba(18,53,65,.93)';
+ ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.lineTo(x1,y2);ctx.stroke();
+ ctx.lineWidth=4;ctx.strokeStyle='#a0f7df';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.lineTo(x1,y2);ctx.stroke();
+ ctx.shadowBlur=0;
+ ctx.fillStyle='#b8fce8';ctx.beginPath();ctx.arc(x0,y0,6.5,0,2*Math.PI);ctx.fill();
+ // Three horizontal bars are the conventional earth-ground symbol.
+ ctx.strokeStyle='#b7f9e5';ctx.lineWidth=4;
+ for(const [offset,half] of [[11,34],[23,23],[35,12]]){
+   ctx.beginPath();ctx.moveTo(x1-half,y2+offset);ctx.lineTo(x1+half,y2+offset);ctx.stroke();
+ }
+ ctx.restore();
+ text('接地線',x1+47,391,'#aaf6e1',16,'left','800');
+ text('GND',x1+47,413,'#8fdac5',13,'left','700');
+}
+function drawArrow(x,y,ang,color,size=10,alpha=1){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(size,0);ctx.lineTo(-size*.62,-size*.50);ctx.lineTo(-size*.62,size*.50);ctx.closePath();ctx.fill();ctx.restore()}
+function fields(){if(!state.fieldLines)return;
+ const ra=state.a*SCALE,rb=b()*SCALE;const edge=RMAX*SCALE-11;
+ for(const which of ['inner','outer']){
+  const q=which==='inner'?state.q:outerCharge();if(Math.abs(q)<.001)continue;
+  const n=Math.max(12,Math.min(28,Math.round(13+Math.abs(q)*1.2))),inner=which==='inner';
+  const lo=inner?20:rb+12,hi=inner?ra-13:edge;
+  if(hi<=lo)continue;
+  const positive=q>0,col=inner?'#6bd9f5':'#f7c87d',step=(hi-lo);
+  ctx.save();ctx.lineWidth=1.55;
+  for(let i=0;i<n;i++){
+    const ang=(i+.15)*Math.PI*2/n,ux=Math.cos(ang),uy=Math.sin(ang);
+    const x1=CX+lo*ux,y1=CY+lo*uy,x2=CX+hi*ux,y2=CY+hi*uy;
+    line(x1,y1,x2,y2,inner?'#64d3ee53':'#fed69c4d',1.25);
+    const arc=lo+step*.62;
+    drawArrow(CX+arc*ux,CY+arc*uy,ang+(positive?0:Math.PI),col,7,.78);
+    const phase=(state.elapsed*(inner?.58:.37)+i/n)%1;
+    const u=positive?phase:1-phase,r=lo+step*u;
+    ctx.fillStyle=col;ctx.globalAlpha=.53+.40*Math.sin(Math.PI*phase);ctx.beginPath();ctx.arc(CX+r*ux,CY+r*uy,2.3,0,2*Math.PI);ctx.fill();ctx.globalAlpha=1;
+  }
+  ctx.restore();
+ }
+}
+function charges(){if(!state.charges)return;
+ const ra=state.a*SCALE,rb=b()*SCALE;
+ for(const [q,r,out] of [[-state.q,ra,false],[outerCharge(),rb,true]]){
+  if(Math.abs(q)<.001)continue;
+  const n=Math.min(32,Math.max(12,Math.round(14+Math.abs(q)*1.8)));
+  const col=q>0?'#ffca89':'#94e5ff';
+  for(let i=0;i<n;i++){
+    const t=-Math.PI/2+i*Math.PI*2/n,r2=r+(out?3:-3),x=CX+r2*Math.cos(t),y=CY+r2*Math.sin(t);
+    ctx.beginPath();ctx.arc(x,y,8.2,0,Math.PI*2);ctx.fillStyle=q>0?'#5b352d':'#164959';ctx.fill();ctx.lineWidth=1.05;ctx.strokeStyle=col;ctx.stroke();
+    line(x-3.5,y,x+3.5,y,col,1.7);if(q>0)line(x,y-3.5,x,y+3.5,col,1.7);
+  }
+ }
+}
+function radiusLabels(){const ra=state.a*SCALE,rb=b()*SCALE;
+ ctx.save();ctx.setLineDash([4,5]);line(CX,CY,CX+rb,CY,'#ffffff41',1.3);ctx.setLineDash([]);ctx.restore();
+ // short leaders along the lower-right to avoid overlapping the probe on the upper-right
+ for(const [r,label,color,ang] of [[ra,'a = '+state.a+' cm','#b5e7f4',1.06],[rb,'b = '+b()+' cm','#e2ebf3',1.00]]){
+   const xx=CX+r*Math.cos(ang),yy=CY+r*Math.sin(ang),x2=xx+32,y2=yy+17;
+   line(xx,yy,x2,y2,color+'77',1);text(label,x2+5,y2,color,13,'left','700');
+ }
+}
+function centerCharge(){ctx.save();ctx.shadowColor=state.q>=0?'#ffd58e':'#8ce8ff';ctx.shadowBlur=25;
+ ctx.beginPath();ctx.arc(CX,CY,19,0,2*Math.PI);ctx.fillStyle=state.q>0?'#7e4b31':state.q<0?'#1d6575':'#536070';ctx.fill();ctx.strokeStyle=state.q>=0?'#ffe0a6':'#8ce9ff';ctx.lineWidth=2.5;ctx.stroke();ctx.restore();
+ text(state.q>0?'+':state.q<0?'−':'0',CX,CY-1,'#fff',27,'center','800');text('Q = '+fmt(state.q)+' nC',CX,CY-37,'#e8f5fd',16,'center','800');
+}
+function probe(){if(!state.gauss)return;
+ const r=state.probe*SCALE,ang=state.ang,ux=Math.cos(ang),uy=Math.sin(ang),px=CX+r*ux,py=CY+r*uy;
+ ctx.save();ctx.setLineDash([8,5]);ring(CX,CY,r,'#c5a5ffba',2,[7,5]);line(CX,CY,px,py,'#c7a5ff80',1.6);ctx.restore();
+ ctx.save();ctx.shadowColor='#8ff0ff';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(px,py,8.5,0,Math.PI*2);ctx.fillStyle='#66edff';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.restore();
+ const z=region(),v=radial(state.probe);
+ if(z!=='inner'&&z!=='outer'&&z!=='center'&&z!=='centerZero'&&Math.abs(v)>1e-9)drawArrow(px+ux*14,py+uy*14,ang+(v>0?0:Math.PI),'#f4faff',10,.99);
+ let tx=px+17,ty=py-21;if(tx>760)tx=px-16;
+ text('r = '+state.probe.toFixed(1)+' cm',tx,ty,'#e9dafe',13,tx<px?'right':'left','700');
+}
+function titleLabels(){text('球形空腔',36,40,'#8ed4ed',16,'left','750');text('靜電平衡剖面',36,63,'#93b3c7',12);
+ const ra=state.a*SCALE,rb=b()*SCALE;
+ text('內表面 = −Q ('+fmt(-state.q)+' nC)',28,CH-88,'#9ee5fb',14,'left','750');text('外表面 = '+outerSymbol()+' ('+fmt(outerCharge())+' nC)',28,CH-59,'#ffd497',14,'left','750');
+ text(state.mode==='grounded'?'接地球殼：Q殼 = −Q':'孤立球殼：Q殼 = '+shellSymbol(),CW-27,CH-48,'#bcd1e0',13,'right');
+}
+function drawScene(){background();fields();metal();charges();groundWire();radiusLabels();centerCharge();probe();titleLabels();}
+function chartBase(c,color,title){const W=700,H=290,m={l:69,r:20,t:22,b:43},w=W-m.l-m.r,h=H-m.t-m.b;
+ c.clearRect(0,0,W,H);const gg=c.createLinearGradient(0,0,0,H);gg.addColorStop(0,'#0d2235');gg.addColorStop(1,'#0b1929');c.fillStyle=gg;c.fillRect(0,0,W,H);
+ const x=r=>m.l+(r-4)/(RMAX-4)*w;
+ c.textBaseline='middle';c.font='12px system-ui';c.fillStyle='#9cb6cc';c.textAlign='center';
+ for(const r of [4,10,15,20,25,30,35,40]){const xx=x(r);lineCtx(c,xx,m.t,xx,m.t+h,'#eef7ff10',1);c.fillText(r,xx,m.t+h+17)}
+ c.fillText('距球心 r（cm）',m.l+w/2,H-11);
+ for(const [r,col] of [[state.a,'#79e5f6'],[b(),'#ffcb87']]){const xx=x(r);lineCtx(c,xx,m.t,xx,m.t+h,col+'6a',1.3,[5,4]);c.fillStyle=col;c.fillText(r===state.a?'a':'b',xx,m.t-9)}
+ lineCtx(c,x(state.probe),m.t,x(state.probe),m.t+h,'#ccb2f59c',1.5,[4,4]);
+ return {W,H,m,w,h,x,color};}
+function lineCtx(c,x1,y1,x2,y2,color,width=1,dash=[]){c.save();c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore()}
+function curve(c,pts,color,width=3){c.save();c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));if(pts.length)c.stroke();c.restore()}
+function dot(c,x,y,color,r=4){c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=color;c.fill();c.lineWidth=1.5;c.strokeStyle='#f5faff';c.stroke();}
+function chartE(){const c=ec,base=chartBase(c,'#7fe2f4','E'), {m,h,x}=base,aa=state.a,bb=b();
+ const maxE=Math.max(1.4,Math.abs(K*state.q/16),Math.abs(K*outerCharge()/(bb*bb)))*1.14;
+ const yy=v=>m.t+h/2-(v/maxE)*h/2;
+ for(let t=-2;t<=2;t++){const v=maxE*t/2,y=yy(v);lineCtx(c,m.l,y,700-m.r,y,t===0?'#bfdcf15e':'#a9c2d41c',t===0?1.6:1);
+   c.fillStyle='#a7c0d4';c.textAlign='right';c.textBaseline='middle';c.font='12px system-ui';c.fillText(v.toFixed(Math.abs(maxE)<5?1:0),m.l-9,y)}
+ const segments=[{from:4,to:aa,col:'#6adbf8',fn:r=>K*state.q/(r*r)},{from:aa,to:bb,col:'#cfdee8',fn:()=>0},{from:bb,to:RMAX,col:'#ffce8c',fn:r=>K*outerCharge()/(r*r)}];
+ for(const seg of segments){let pts=[];for(let i=0;i<=160;i++){const r=seg.from+(seg.to-seg.from)*i/160;if(r>=4&&r<=RMAX)pts.push([x(r),yy(seg.fn(r))])}curve(c,pts,seg.col,3.5)}
+ // Vertical breaks at charged surfaces (dashed, no field value assigned at the exact surface)
+ lineCtx(c,x(aa),yy(K*state.q/(aa*aa)),x(aa),yy(0),'#86dff390',1.4,[4,4]);
+ lineCtx(c,x(bb),yy(0),x(bb),yy(K*outerCharge()/(bb*bb)),'#ffd48f96',1.4,[4,4]);
+ if(state.probe>=4&&!isA()&&!isB()){const vv=radial(state.probe);dot(c,x(state.probe),yy(vv),'#d8b4ff',5)}
+ c.fillStyle='#8eaac0';c.font='11px system-ui';c.textAlign='left';c.fillText('r < 4 cm：請看探針數值',m.l+7,20);
+}
+function chartQ(){const c=qc,{m,h,x}=chartBase(c,'#a6e1f3','Q'),aa=state.a,bb=b(),q=state.q,out=outerCharge();
+ const maxQ=Math.max(1.5,Math.abs(q),Math.abs(out))*1.30, yy=v=>m.t+h/2-(v/maxQ)*h/2;
+ for(let t=-2;t<=2;t++){const v=maxQ*t/2,y=yy(v);lineCtx(c,m.l,y,700-m.r,y,t===0?'#bedcf161':'#9dbace1c',t===0?1.5:1);
+   c.fillStyle='#a7c0d4';c.textAlign='right';c.textBaseline='middle';c.font='12px system-ui';c.fillText(v.toFixed(1),m.l-8,y)}
+ curve(c,[[x(4),yy(q)],[x(aa),yy(q)]],'#6adbf8',3.5);curve(c,[[x(aa),yy(0)],[x(bb),yy(0)]],'#c6d9e5',3.5);curve(c,[[x(bb),yy(out)],[x(RMAX),yy(out)]],'#ffce8c',3.5);
+ lineCtx(c,x(aa),yy(q),x(aa),yy(0),'#87e4f47f',1.5,[4,4]);lineCtx(c,x(bb),yy(0),x(bb),yy(out),'#ffce8c88',1.5,[4,4]);
+ if(state.probe>=4&&!isA()&&!isB()) dot(c,x(state.probe),yy(enclosed(state.probe)),'#d8b4ff',5);
+}
+
+// Hover-independent click selection; static tooltip next to the selected point.
+const popup=$('pointPopup');
+let hasPointSelection=false;let lastPointInfoKey='';
+function renderPointPopup(){
+ if(!hasPointSelection){popup.hidden=true;lastPointInfoKey='';return;}
+ const infoKey=[state.probe,state.ang,state.q,state.shell,state.mode,state.a,state.thick].join('|');
+ if(infoKey===lastPointInfoKey){return;}
+ lastPointInfoKey=infoKey;popup.hidden=false;
+ const r=state.probe,aa=state.a,bb=b(),q=state.q,qShell=shellCharge(),qOuter=outerCharge();
+ const z=region(),val=radial(r), rr=r.toFixed(1),meter=(r/100).toFixed(3),fmtE=(v)=>fmt(v,2)+' kV/m';
+ const shellLabel='Q<sub>殼</sub>',encLabel='Q<sub>包</sub>',shellSym=shellSymbol(),outerSym=outerSymbol();
+ const set=(id,v)=>$(id).innerHTML=v;
+ let place,local,enc,E,expression,numeric,tip='r 為測量點到球心的距離；正的 Eᵣ 代表向外，負的 Eᵣ 代表向內。';
+ const calcNumerator=(n)=>'('+fmt(n)+' × 10<sup>−9</sup> C)';
+ const evalLine=(n,dis)=>' = (8.988 × 10<sup>9</sup>) × '+calcNumerator(n)+' / ('+dis+' m)<sup>2</sup><br> = '+fmtE(K*n/(r*r));
+ if(z==='center'||z==='centerZero'){
+  place='球心 · r = 0';local='Q = '+fmt(q)+' nC';enc='r = 0 無有限高斯球面';
+  E=z==='center'?'無定義':'0 kV/m';expression=z==='center'?'E<sub>r</sub>(0) 無定義':'Q = 0，E<sub>r</sub>(0) = 0';
+  numeric=z==='center'?'不能將 r = 0 代入 kQ/r²。':'中心未放置點電荷，空腔內 E = 0。';
+  tip='理想點電荷位置的電場無定義（Q ≠ 0）。';
+ }else if(z==='cavity'){
+  place='空腔 · r = '+rr+' cm';local='0（非球心位置）';enc=encLabel+' = Q = '+fmt(q)+' nC';
+  E=fmtE(val);expression='E<sub>r</sub> = kQ / r<sup>2</sup>';
+  numeric=evalLine(q,meter);
+ }else if(z==='metal'){
+  place='金屬內 · r = '+rr+' cm';local='0（導體內部）';enc=encLabel+' = Q + (−Q) = 0';
+  E='0 kV/m';expression='E<sub>r</sub> = k[Q + (−Q)] / r<sup>2</sup> = 0';
+  numeric='= k × 0 / ('+meter+' m)<sup>2</sup> = 0 kV/m';
+ }else if(z==='outside'){
+  place='球殼外 · r = '+rr+' cm';local='0（球殼外空間）';
+  enc=encLabel+' = '+algebraOuter()+' = '+fmt(qOuter)+' nC';E=fmtE(val);
+  expression='E<sub>r</sub> = k[Q + ('+shellSym+')] / r<sup>2</sup> = k'+outerSym+' / r<sup>2</sup>';
+  numeric=evalLine(qOuter,meter);
+  if(state.mode==='grounded')tip='接地條件：Q<sub>殼</sub> = −Q，所以 Q<sub>包</sub> = 0，外部 E = 0。';
+ }else if(z==='inner'){
+  const ein=K*q/(aa*aa);
+  place='內表面 · r = a = '+rr+' cm';local='內表面總電荷 −Q = '+fmt(-q)+' nC';
+  enc=encLabel+'(a⁻) = Q；'+encLabel+'(a⁺) = 0';
+  E='空腔側 '+fmtE(ein)+'；金屬側 0';
+  expression='E<sub>r</sub>(a⁻) = kQ/a<sup>2</sup><br>E<sub>r</sub>(a⁺) = 0';
+  numeric='= '+fmtE(ein)+'（空腔側）；0（導體側）';
+  tip='表面兩側電場有跳變；這裡的 −Q 指整個內表面的總電荷。';
+ }else{
+  const eout=K*qOuter/(bb*bb);
+  place='外表面 · r = b = '+rr+' cm';local='外表面總電荷 '+outerSym+' = '+fmt(qOuter)+' nC';
+  enc=encLabel+'(b⁻) = 0；'+encLabel+'(b⁺) = '+algebraOuter();
+  E='金屬側 0；外側 '+fmtE(eout);
+  expression='E<sub>r</sub>(b⁻) = 0<br>E<sub>r</sub>(b⁺) = k'+outerSym+' / b<sup>2</sup>';
+  numeric='= 0（導體側）；'+fmtE(eout)+'（外側）';
+  tip='表面兩側電場有跳變；這裡指整個外表面的總電荷。';
+ }
+ $('pointPlace').textContent=place;
+ set('pointLocal',local);set('pointShell',shellLabel+' = '+shellSym+' ('+fmt(qShell)+' nC)');set('pointEnclosed',enc);set('pointField',E);
+ set('pointFormula',expression);set('pointNumeric',numeric);$('pointTip').textContent=tip;
+ placePointPopup();
+}
+function placePointPopup(){
+ if(popup.hidden)return;
+ // Desktop: position relative to the *viewport*, not within the canvas.
+ // That lets the card appear to the right of the clicked point, including
+ // when it projects beyond the diagram into the adjacent controls column.
+ // For narrow touch screens the panel stays below the diagram (CSS @media).
+ if(window.matchMedia('(max-width:690px)').matches){
+  popup.style.left='';popup.style.top='';popup.style.width='';return;
+ }
+ const rect=scene.getBoundingClientRect();
+ const x=rect.left+(CX+state.probe*SCALE*Math.cos(state.ang))*rect.width/CW;
+ const y=rect.top +(CY+state.probe*SCALE*Math.sin(state.ang))*rect.height/CH;
+ const gap=20, edge=12, desired=390;
+ const roomRight=window.innerWidth-(x+gap)-edge;
+ // Keep the panel to the RIGHT wherever there is enough readable space.
+ // Near the extreme viewport edge, use an on-screen fallback instead of clipping.
+ let left,width;
+ if(roomRight>=265){
+  left=x+gap;
+  width=Math.min(desired,roomRight);
+ }else{
+  width=Math.min(desired,window.innerWidth-2*edge);
+  left=Math.max(edge,x-gap-width);
+ }
+ popup.style.width=width+'px';
+ popup.style.left=left+'px';
+ const ph=popup.offsetHeight;
+ // Keep the top aligned with the selected point; only slide vertically when needed.
+ popup.style.top=clamp(y-22,edge,Math.max(edge,window.innerHeight-ph-edge))+'px';
+}
+function clamp(v,low,high){return Math.max(low,Math.min(high,v))}
+
+function draw(){syncControls();drawScene();chartE();chartQ();renderPointPopup()}
+function setMode(mode){state.mode=mode;draw()}
+document.querySelectorAll('#modeGroup button').forEach(btn=>btn.addEventListener('click',()=>setMode(btn.dataset.mode)));
+for(const id of ['q','shell','a','thick','probe']) $(id).addEventListener('input',e=>{state[id]=+e.target.value;if(id==='probe')hasPointSelection=true;draw()});
+$('shellNum').addEventListener('input',e=>{if(e.target.value===''||e.target.value==='-'||e.target.value==='.')return;let v=Number(e.target.value);if(!Number.isFinite(v))return;state.shell=Math.max(-8,Math.min(8,v));draw()});
+$('shellNum').addEventListener('change',e=>{if(e.target.value===''){e.target.value=state.shell;return;}let v=Number(e.target.value);if(!Number.isFinite(v))v=state.shell;state.shell=Math.max(-8,Math.min(8,v));e.target.value=state.shell;draw()});
+for(const id of ['fieldLines','charges','gauss']) $(id).addEventListener('change',e=>{state[id]=e.target.checked;draw()});
+$('play').addEventListener('click',()=>{state.playing=!state.playing;last=0;draw()});
+function advance(dt){state.elapsed+=dt}
+function reset(){hasPointSelection=false;Object.assign(state,{q:4,shell:0,a:13,thick:6,probe:7,mode:'isolated',playing:true,ang:-.48,elapsed:0,fieldLines:true,charges:true,gauss:true});for(const key of ['fieldLines','charges','gauss'])$(key).checked=true;last=0;draw()}
+$('reset').addEventListener('click',reset);
+$('presetPlus').addEventListener('click',()=>{state.q=4;state.shell=0;state.mode='isolated';draw()});
+$('presetMinus').addEventListener('click',()=>{state.q=-4;state.shell=0;state.mode='isolated';draw()});
+$('presetGround').addEventListener('click',()=>{state.q=4;state.shell=0;state.mode='grounded';draw()});
+function pointFromEvent(ev){
+ const rect=scene.getBoundingClientRect();
+ return {x:(ev.clientX-rect.left)*scene.width/rect.width,
+         y:(ev.clientY-rect.top)*scene.height/rect.height,
+         tolerance:12*scene.width/rect.width}; // 12 screen pixels for click-again detection
+}
+function selectPoint(ev){
+ const {x,y}=pointFromEvent(ev),dx=x-CX,dy=y-CY;
+ state.probe=Math.round(Math.max(0,Math.min(42,Math.hypot(dx,dy)/SCALE))*10)/10;
+ if(Math.hypot(dx,dy)>1)state.ang=Math.atan2(dy,dx);
+ hasPointSelection=true;draw();
+}
+let pointerOrigin=null,closedOnDown=false;
+scene.addEventListener('pointerdown',ev=>{
+ const pos=pointFromEvent(ev);
+ const oldX=CX+state.probe*SCALE*Math.cos(state.ang);
+ const oldY=CY+state.probe*SCALE*Math.sin(state.ang);
+ const clickedSame=hasPointSelection&&Math.hypot(pos.x-oldX,pos.y-oldY)<=pos.tolerance;
+ pointerDown=true;pointerOrigin=pos;closedOnDown=clickedSame;
+ scene.setPointerCapture(ev.pointerId);
+ if(clickedSame){hasPointSelection=false;draw();}
+ else selectPoint(ev);
+});
+scene.addEventListener('pointermove',ev=>{
+ if(!pointerDown)return;
+ if(closedOnDown){
+  const pos=pointFromEvent(ev);
+  // A small pointer jitter must not reopen a just-closed popup.
+  if(Math.hypot(pos.x-pointerOrigin.x,pos.y-pointerOrigin.y)<=pos.tolerance)return;
+  closedOnDown=false;
+ }
+ selectPoint(ev);
+});
+for(const evt of ['pointerup','pointercancel','lostpointercapture'])
+ scene.addEventListener(evt,()=>{pointerDown=false;pointerOrigin=null;closedOnDown=false;});
+window.addEventListener('resize',placePointPopup);window.addEventListener('scroll',placePointPopup,{passive:true});document.addEventListener('visibilitychange',()=>{last=0});
+function tick(t){if(!last)last=t;const dt=Math.min(.052,Math.max(0,(t-last)/1000));last=t;if(state.playing){advance(dt);draw()}requestAnimationFrame(tick)}
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)state.playing=false;
+draw();requestAnimationFrame(tick);
+})();
+</script>
+</body></html>
