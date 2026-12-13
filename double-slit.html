@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光的雙狹縫干涉｜傾斜狹縫板與白光互動動畫</title>
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#101f32;--edge:#284861;--txt:#e9f6ff;--sub:#aac4d7;--cyan:#87e1f6;--gold:#ffdc98}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% 0%,#193a56 0,#0a192a 47%,#07111e 100%);color:var(--txt);font-family:system-ui,-apple-system,'Noto Sans TC','Microsoft JhengHei',sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:1560px;margin:auto;padding:22px 22px 42px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}.kick{font-size:11px;font-weight:800;color:#82e5f7;letter-spacing:.16em;margin:0 0 7px}h1{margin:0;font-size:clamp(25px,2.8vw,37px);line-height:1.26}header p{margin:9px 0 0;color:var(--sub);font-size:13px;line-height:1.7}.tag{color:#bdeaf7;background:#153549;border:1px solid #39728b;border-radius:26px;font-size:12px;padding:8px 13px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 342px;gap:17px;align-items:start}.left{display:flex;flex-direction:column;gap:17px;min-width:0}.pane{border:1px solid #284259;background:linear-gradient(155deg,#12273a,#0b192a);border-radius:17px;overflow:hidden;box-shadow:0 18px 35px #0003}.pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid #2b4258;font-size:13px;font-weight:750;color:#dceffb}.pane-head small{font-size:11px;color:#a8c2d5;font-weight:500}
+.canvas-wrap{padding:11px;background:#081622}canvas{display:block;width:100%;height:auto;touch-action:none;border:1px solid #203c51;border-radius:10px;background:#07131d}#scene{aspect-ratio:1160/620;cursor:crosshair}.hint{font-size:12px;line-height:1.65;color:#bcd2df;padding:10px 12px 0}.hint b{color:#a6f4ff}.playbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-top:1px solid #2c4154}.btn{border:1px solid #426278;border-radius:9px;background:#18394f;color:#eff9ff;font-size:12px;padding:8px 12px;min-height:35px}.btn.primary{background:#80e5f4;color:#062432;border-color:#80e5f4;font-weight:800}.run-note{font-size:12px;color:#9dbcd0;margin-left:auto}
+.side{padding:18px;display:flex;flex-direction:column;gap:15px}.side h2{margin:0;font-size:17px}.muted{color:var(--sub);font-size:12px;line-height:1.65}.block{padding-top:15px;border-top:1px solid #30465b}.title{font-size:13px;color:#d1e7f4;margin:0 0 8px}.choose{display:grid;grid-template-columns:1fr 1fr;gap:5px;border:1px solid #294c62;background:#091928;border-radius:11px;padding:4px}.choose button{border:0;background:transparent;color:#9db8c8;font-size:12px;border-radius:8px;padding:9px 3px}.choose button.active{background:#235872;color:#fff;font-weight:800}
+.lbl{display:block;color:#d6e9f4;font-size:12px;margin:0 0 8px}.selectline{display:flex;gap:8px}.selectline select{width:100%;min-width:0;background:#0b2333;color:#edfbff;border:1px solid #376178;border-radius:9px;padding:9px 8px;font-size:13px}.wavelength{white-space:nowrap;color:#8fe5f5;align-self:center;font-weight:750;font-size:11px}
+.slider{margin:0 0 15px}.slider:last-child{margin-bottom:0}.slider label{display:flex;justify-content:space-between;gap:8px;align-items:baseline;color:#d0e6f3;font-size:12px;margin-bottom:8px}.slider output{white-space:nowrap;color:#8be9fa;font-weight:780;font-variant-numeric:tabular-nums;font-size:11px}input[type=range]{appearance:none;-webkit-appearance:none;background:#355770;width:100%;height:6px;border-radius:99px;cursor:pointer}input[type=range]::-webkit-slider-thumb{appearance:none;background:#89e8f9;border:3px solid #e6fbff;border-radius:50%;width:17px;height:17px}input[type=range]::-moz-range-thumb{background:#89e8f9;border:3px solid #e6fbff;border-radius:50%;width:12px;height:12px}
+.check{display:flex;align-items:center;gap:9px;color:#c5dce9;cursor:pointer;font-size:12px;margin-bottom:11px}.check:last-child{margin-bottom:0}.check input{width:15px;height:15px;accent-color:#7ce1f5}.readings{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:#092138;border:1px solid #2c5068;border-radius:10px;padding:10px}.metric small{display:block;color:#9bb8cb;font-size:11px;margin-bottom:5px}.metric b{display:block;font-size:15px;color:#e7faff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric b.yellow{color:#ffda98}.metric b.green{color:#9af0c8}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:17px}.explain .pane{padding:18px}.explain h2{font-size:16px;margin:0 0 8px}.explain p{color:#b7cfdd;font-size:13px;line-height:1.82;margin:8px 0}.formula{background:#0b2638;border:1px solid #31536b;color:#dbf0fa;border-radius:9px;padding:10px;font-size:13px;line-height:1.85;margin:9px 0}.formula b{color:#a7effa}.chip{background:#142c3c;color:#9fe1f0;border:1px solid #34576c;border-radius:999px;font-size:11px;padding:5px 9px;display:inline-block;margin:4px 5px 0 0}
+@media(max-width:1110px){.main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side>div:first-child,.side>.block:last-child{grid-column:1/-1}}@media(max-width:700px){.app{padding:13px 9px 27px}.pane{border-radius:12px}.side{display:flex}.explain{grid-template-columns:1fr}.pane-head{padding:11px}.canvas-wrap{padding:7px}.hint{font-size:11px}.run-note{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="kick">INTERACTIVE PHYSICS LAB · OPTICS</div><h1>光的雙狹縫干涉｜傾斜狹縫板與白光</h1><p>依課本側視角，狹縫板可相對水平入射光傾斜，投影間距 d′ = d sinα；支援單色光與白光，並同步呈現干涉條紋、屏幕正面與光強分布。</p></div><span class="tag">高中物理 · 干涉與繞射</span></header>
+<section class="main">
+<div class="left">
+<section class="pane"><div class="pane-head"><span>實驗裝置、波前與屏幕亮暗條紋</span><small>拖曳狹縫間距、狹縫板入射角及屏幕</small></div><div class="canvas-wrap"><canvas id="scene" width="1160" height="620" aria-label="可拖曳雙狹縫間距、狹縫板與入射光線夾角及屏幕距離的光學實驗示意"></canvas><div class="hint"><b>拖曳操作：</b>拖曳兩個藍色狹縫＝改間距 d；拖曳金色角度控制點＝改狹縫板與入射光的夾角 α（15°～90°）；拖曳屏幕＝改距離 D；點擊亮度條＝移動測量點。白光時屏幕自動顯示彩色條紋。</div></div><div class="playbar"><button id="play" class="btn primary">❚❚ 暫停波前</button><button id="reset" class="btn">↺ 還原預設</button><span class="run-note" id="runNote">白光與單色光的亮度均依物理公式計算</span></div></section>
+<section class="pane"><div class="pane-head"><span>沿屏幕垂直方向的相對光強 I(y)/I₀</span><small id="curveHint">理想模式：干涉光強（可選白光）</small></div><div class="canvas-wrap"><canvas id="graph" width="1160" height="330" aria-label="雙狹縫干涉光強分布圖"></canvas></div></section>
+</div>
+<aside class="pane side">
+<div><h2>實驗設定</h2><p class="muted" style="margin:7px 0 0">拖曳示意圖或使用滑桿都能調整參數。圖中尺寸為示意，物理計算統一使用 SI 單位。</p></div>
+<div class="block"><div class="title">干涉模型</div><div id="mode" class="choose"><button data-mode="ideal" class="active" type="button">理想模式</button><button data-mode="real" type="button">實際模式</button></div><p class="muted" id="modeNote" style="margin:8px 0 0">不考慮狹縫寬度，亮紋峰值相同。</p></div>
+<div class="block"><label for="color" class="lbl">選擇色光</label><div class="selectline"><select id="color"><option value="white">白光（400–700 nm）</option><option value="650|#ff6865">紅光 650 nm</option><option value="610|#ffad5c">橙光 610 nm</option><option value="580|#ffe27b">黃光 580 nm</option><option value="530|#8fff80">綠光 530 nm</option><option value="490|#6de4ee">青光 490 nm</option><option value="470|#82b6ff">藍光 470 nm</option><option value="420|#b99cff">紫光 420 nm</option></select><span id="lambdaRead" class="wavelength"></span></div></div>
+<div class="block"><div class="slider"><label for="d">狹縫間距 d <output id="dOut"></output></label><input type="range" id="d" min="0.05" max="0.80" value="0.22" step="0.005"></div>
+<div class="slider"><label for="D">狹縫－屏幕距離 D <output id="DOut"></output></label><input type="range" id="D" min="0.20" max="3" value="1.50" step="0.01"></div>
+<div class="slider"><label for="phi">狹縫板與入射光夾角 α <output id="phiOut"></output></label><input type="range" id="phi" min="15" max="90" value="60" step="1"></div>
+<div class="slider"><label for="a">狹縫寬度 a <output id="aOut"></output></label><input type="range" id="a" min="0.008" max="0.18" value="0.07" step="0.001"></div>
+<div class="slider"><label for="y">觀察點 y <output id="yOut"></output></label><input type="range" id="y" min="-16" max="16" value="4.5" step="0.1"></div></div>
+<div class="block"><label class="check"><input id="colored" type="checkbox">單色光以色光呈現條紋（白光自動顯示彩色）</label><label class="check"><input id="envelope" type="checkbox" checked>實際模式顯示繞射包絡</label><label class="check"><input id="wave" type="checkbox" checked>顯示動態波前</label><label class="check"><input id="marks" type="checkbox" checked>顯示明紋級次與觀察線</label></div>
+<div class="block"><div class="title">即時觀測</div><div class="readings"><div class="metric"><small>投影間距 d′ = d sinα</small><b class="green" id="dProj"></b></div><div class="metric"><small>條紋間距 Δy</small><b class="yellow" id="fringe"></b></div><div class="metric"><small>中心繞射包絡寬度</small><b id="envWidth"></b></div><div class="metric"><small>觀察角 θ</small><b id="theta"></b></div><div class="metric"><small>路徑差 δ</small><b id="delta"></b></div><div class="metric"><small>相對總光強 I/I₀</small><b class="green" id="intensity"></b></div><div class="metric"><small>屏幕位置</small><b id="screenD"></b></div></div></div>
+</aside></section>
+<section class="explain">
+<div class="pane"><h2>狹縫板與入射光的夾角</h2>
+<p>依照你的圖片，<b>α</b> 是<strong>水平入射光線</strong>和<strong>狹縫板所在方向</strong>的夾角。狹縫間實際距離為 <b>d</b>，垂直於入射光方向的有效投影間距為 <b>d′ = d sinα</b>。α = 90° 時為一般正面入射，α 變小則投影間距變小、條紋間距增加。</p>
+<p>這次旋轉是<strong>把狹縫板在側視平面內傾斜</strong>，不是繞光軸旋轉，因此屏幕正面的條紋方向不會跟著傾斜；改變的是明暗條紋的疏密。</p>
+<p>白光是多個波長的非相干光強相加：<b>中央亮紋近乎白色</b>，兩側不同波長的明紋位置不同，出現彩色條紋並逐漸降低對比。</p>
+<span class="chip">狹縫板傾斜：d′ = d sinα</span><span class="chip">白光：各波長光強相加</span><span class="chip">實際模式：干涉 × 繞射包絡</span></div>
+<div class="pane"><h2>光強公式（投影模型／小角度近似）</h2>
+<div class="formula"><b>投影間距：</b> d′ = d sinα；實際模式採用投影狹縫寬度 a′ = a sinα。</div>
+<div class="formula"><b>理想單色光：</b> I(y)/I₀ = cos²[πd′y/(λD)]</div>
+<div class="formula"><b>實際單色光：</b> I(y)/I₀ = cos²[πd′y/(λD)] · sinc²[πa′y/(λD)]</div>
+<div class="formula"><b>明紋間距：</b> Δy ≈ λD/d′ = λD/(d sinα)</div>
+<p><b>白光模式：</b> I<sub>白</sub>(y) 由多個可見波長的相對光強加權平均；屏幕顏色則由各波長色光疊加而成。為方便高中課堂操作，本動畫使用小角度、遠場與投影近似，不含真實光學元件的斜入射修正與光源光譜校正。</p></div>
+</section>
+</div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), scene=$('scene'),g=$('graph'),ctx=scene.getContext('2d'),gc=g.getContext('2d');
+const S={mode:'ideal',lambda:650e-9,color:'#ff6865',white:false,d:0.22e-3,D:1.5,phi:60,a:0.07e-3,y:4.5e-3,colored:false,envelope:true,wave:true,marks:true,playing:true,elapsed:0};
+const G={W:1160,H:620,cy:338,slitX:343,firstX:126,sourceX:62,top:165,bottom:559,faceX:985,faceW:152,faceTop:170,faceH:389};
+const YHALF=0.016, MIN_D=.05e-3, MAX_D=.8e-3;
+let drag=null,lastTime=null,dirty=true;
+const clip=(n,lo,hi)=>Math.max(lo,Math.min(hi,n)),phiRad=()=>S.phi*Math.PI/180;
+function sci(v,unit=''){if(!Number.isFinite(v))return '—';if(Math.abs(v)<1e-20)return '0 '+unit;const sign=v<0?'−':'';v=Math.abs(v);const ex=Math.floor(Math.log10(v)),n=v/Math.pow(10,ex);const superMap={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return sign+n.toFixed(2)+'×10'+String(ex).split('').map(v=>superMap[v]??v).join('')+(unit?' '+unit:'');}
+const mm=v=>(v*1000).toFixed(2)+' mm';
+function sinc(x){return Math.abs(x)<1e-8?1:Math.sin(x)/x;}
+// A spectrum of mutually incoherent wavelengths; sum intensities, never amplitudes.
+function waveRgb(nm){
+ let r=0,g=0,b=0;
+ if(nm<440){r=(440-nm)/60;b=1}
+ else if(nm<490){g=(nm-440)/50;b=1}
+ else if(nm<510){g=1;b=(510-nm)/20}
+ else if(nm<580){r=(nm-510)/70;g=1}
+ else if(nm<645){r=1;g=(645-nm)/65}
+ else{r=1}
+ const f=nm<420?.62+.38*(nm-400)/20:nm>680?1-.35*(nm-680)/20:1;
+ return [r,g,b].map(v=>Math.pow(Math.max(0,v*f),.85));
+}
+const SPECTRUM=Array.from({length:31},(_,i)=>{let nm=400+i*10;return{lambda:nm*1e-9,rgb:waveRgb(nm)}});
+const WHITE_RGB_SUM=[0,1,2].map(k=>SPECTRUM.reduce((sum,s)=>sum+s.rgb[k],0));
+function colorRGB(){let h=S.color.slice(1);return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+const dProjected=()=>S.d*Math.sin(phiRad()), aProjected=()=>S.a*Math.sin(phiRad());
+function intensityLambda(y,lambda){
+ const alpha=Math.PI*aProjected()*y/(lambda*S.D), beta=Math.PI*dProjected()*y/(lambda*S.D);
+ const c=Math.cos(beta);return clip(c*c*(S.mode==='real'?sinc(alpha)**2:1),0,1);
+}
+function whiteIntensity(y){let tot=0;for(const sp of SPECTRUM)tot+=intensityLambda(y,sp.lambda);return tot/SPECTRUM.length;}
+function whiteColorAt(y){const val=[0,0,0];let sum=0;
+ for(const sp of SPECTRUM){const I=intensityLambda(y,sp.lambda);sum+=I;for(let k=0;k<3;k++)val[k]+=I*sp.rgb[k];}
+ return {I:sum/SPECTRUM.length,rgb:val.map((v,k)=>clip(v/WHITE_RGB_SUM[k],0,1))};
+}
+const uOf=(y,z=0)=>y;
+const Iat=(y,z=0)=>S.white?whiteIntensity(y):intensityLambda(y,S.lambda);
+function fringe(){return S.lambda*S.D/dProjected();}
+function envelopeFull(){return 2*S.lambda*S.D/aProjected();}
+function xScreen(){return 645+(S.D-0.2)/(3-0.2)*219;}
+function dVisual(){return 39+(S.d-MIN_D)/(MAX_D-MIN_D)*174;}
+function slitPoints(){
+ const half=dVisual()/2, vx=Math.cos(phiRad()), vy=-Math.sin(phiRad());
+ return [{x:G.slitX+half*vx,y:G.cy+half*vy},{x:G.slitX-half*vx,y:G.cy-half*vy}];
+}
+function rotHandle(){const pcx=G.slitX+112,pcy=G.cy+8,R=126,rad=phiRad();return{x:pcx+R*Math.cos(rad),y:pcy-R*Math.sin(rad),cx:pcx,cy:pcy,R};}
+function ypx(y){return G.cy-y/YHALF*(G.bottom-G.top)/2;}
+function toY(py){return (G.cy-py)/((G.bottom-G.top)/2)*YHALF;}
+function updateUI(){
+ for(const [id,v] of [['d',S.d*1000],['D',S.D],['phi',S.phi],['a',S.a*1000],['y',S.y*1000]]) $(id).value=String(v);
+ $('dOut').textContent=sci(S.d,'m');$('DOut').textContent=S.D.toFixed(2)+' m';$('phiOut').textContent=S.phi+'°';$('aOut').textContent=sci(S.a,'m');$('yOut').textContent=sci(S.y,'m');
+ $('lambdaRead').textContent=S.white?'400–700 nm':sci(S.lambda,'m');
+ $('dProj').textContent=sci(dProjected(),'m');$('fringe').textContent=S.white?'隨波長不同':sci(fringe(),'m');
+ $('envWidth').textContent=S.mode==='ideal'?'不考慮':S.white?'隨波長不同':sci(envelopeFull(),'m');
+ $('theta').textContent=(Math.atan2(S.y,S.D)*180/Math.PI).toFixed(3)+'°';
+ $('delta').textContent=sci(dProjected()*S.y/S.D,'m');$('intensity').textContent=Iat(S.y).toFixed(3);$('screenD').textContent=S.D.toFixed(2)+' m';
+ $('a').disabled=S.mode==='ideal';$('a').style.opacity=S.mode==='ideal'?.45:1;
+ $('colored').disabled=S.white;
+ $('modeNote').textContent=S.mode==='ideal'?'不考慮狹縫寬度，單色光亮紋峰值相同；白光會因不同波長而出現彩色條紋。':'考慮狹縫寬度，干涉條紋受到各波長的繞射包絡調制。';
+ $('curveHint').textContent=S.white?'白光：所有波長的平均光強（可見彩色條紋）':S.mode==='ideal'?'理想模式：相同峰值的干涉亮暗紋':'實際模式：亮暗條紋受繞射包絡調制';
+ $('play').textContent=S.playing?'❚❚ 暫停波前':'▶ 播放波前';
+ $('runNote').textContent=S.white?'白光：中央白色，兩側彩色條紋逐漸失去對比':'屏幕亮度與光強圖同步更新';
+ document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('active',b.dataset.mode===S.mode));
+ for(const id of ['colored','envelope','wave','marks']) $(id).checked=S[id];
+}
+let stripCanvas=null,frontCanvas=null;
+function makeCanvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+function sample(y,z,pyScale){
+ let sum=0;for(const off of [-.33,0,.33])sum+=Iat(y+off*pyScale);
+ return sum/3;
+}
+function samplePixel(y,step){
+ if(!S.white){return {I:sample(y,0,step),rgb:[0,0,0]};}
+ const colors=[0,0,0];let sum=0;
+ for(const off of [-.32,0,.32]){
+  const res=whiteColorAt(y+off*step);sum+=res.I;
+  for(let k=0;k<3;k++) colors[k]+=res.rgb[k];
+ }
+ return {I:sum/3,rgb:colors.map(v=>v/3)};
+}
+function makePatterns(){
+ const h=G.bottom-G.top,w=58;
+ stripCanvas=makeCanvas(w,h);let d=stripCanvas.getContext('2d').createImageData(w,h),rgb=colorRGB(),step=2*YHALF/h;
+ for(let iy=0;iy<h;iy++){
+  const y=toY(G.top+iy+.5),s=samplePixel(y,step),v=Math.pow(s.I,.66),bright=Math.round(6+249*v);
+  for(let ix=0;ix<w;ix++){
+   const edge=.94+.06*Math.sin(Math.PI*(ix+.5)/w),idx=4*(iy*w+ix);
+   for(let k=0;k<3;k++){
+    let C=bright;
+    if(S.white) C=6+249*Math.pow(s.rgb[k],.72);
+    else if(S.colored) C=7+(rgb[k]-7)*Math.pow(s.I,.65);
+    d.data[idx+k]=Math.round(clip(C*edge,0,255));
+   }
+   d.data[idx+3]=255;
+  }
+ }
+ stripCanvas.getContext('2d').putImageData(d,0,0);
+ // Tilting the plate *toward* the incident beam changes projected separation,
+ // but it does NOT rotate the interference fringes around the beam axis.
+ frontCanvas=makeCanvas(G.faceW,G.faceH);
+ frontCanvas.getContext('2d').imageSmoothingEnabled=true;
+ frontCanvas.getContext('2d').drawImage(stripCanvas,0,0,G.faceW,G.faceH);
+}
+function line(c,x1,y1,x2,y2,col='#8eaabd',w=1){c.beginPath();c.strokeStyle=col;c.lineWidth=w;c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
+function txt(c,str,x,y,col='#d7eaf5',font='13px system-ui',align='left'){c.save();c.fillStyle=col;c.font=font;c.textAlign=align;c.textBaseline='middle';c.fillText(str,x,y);c.restore();}
+function circ(c,x,y,r,col,stroke=null,width=1){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
+function arrow(c,x,y,ang,col,size=8){c.save();c.translate(x,y);c.rotate(ang);c.beginPath();c.moveTo(size,0);c.lineTo(-size*.6,-size*.62);c.lineTo(-size*.6,size*.62);c.closePath();c.fillStyle=col;c.fill();c.restore()}
+function dimline(x1,y,x2,label,col='#afcee1'){line(ctx,x1,y,x2,y,col,1.3);arrow(ctx,x1,y,Math.PI,col,6);arrow(ctx,x2,y,0,col,6);txt(ctx,label,(x1+x2)/2,y-14,col,'700 15px system-ui','center')}
+function drawWavefronts(){
+ if(!S.wave)return;
+ const xS=xScreen(),pts=slitPoints(),rgb=colorRGB(),waveColor=`rgba(${rgb.join(',')},.23)`,phase=S.elapsed*38%26;
+ ctx.save();ctx.beginPath();ctx.rect(G.firstX+4,165,G.slitX-G.firstX-25,390);ctx.clip();
+ // Horizontal propagation: plane fronts at the barrier, as in the reference sketch.
+ for(let x=G.firstX+12+phase;x<G.slitX+10;x+=26)line(ctx,x,166,x,548,waveColor,1.2);
+ ctx.restore();ctx.save();ctx.beginPath();ctx.rect(G.slitX-100,168,xS-G.slitX+75,382);ctx.clip();
+ for(const p of pts){for(let r=18+phase;r<xS-G.slitX+240;r+=26){ctx.beginPath();ctx.arc(p.x,p.y,r,-Math.PI/2,Math.PI/2);ctx.strokeStyle=`rgba(${rgb.join(',')},.19)`;ctx.lineWidth=1.1;ctx.stroke();}}
+ ctx.restore();
+}
+function drawSource(){const c=ctx; const bg=c.createRadialGradient(G.sourceX,G.cy,7,G.sourceX,G.cy,48);bg.addColorStop(0,S.color);bg.addColorStop(1,'#08182600');c.fillStyle=bg;c.beginPath();c.arc(G.sourceX,G.cy,51,0,2*Math.PI);c.fill();circ(c,G.sourceX,G.cy,9,S.color,'#effaff',2);txt(c,S.white?'白光光源':'單色光源',23,G.cy-31,'#e7f5ff','700 13px system-ui');
+ c.fillStyle='#8397a9';c.fillRect(G.firstX-7,184,14,300);c.fillStyle='#0d2334';c.fillRect(G.firstX-9,G.cy-9,18,18);line(c,G.sourceX+9,G.cy,G.firstX-8,G.cy,S.color+'99',2);txt(c,'S1',G.firstX-13,513,'#dbeefa','750 15px system-ui');}
+function drawSlits(){
+ const c=ctx,pts=slitPoints(),cx=G.slitX,cy=G.cy,rad=phiRad();
+ const vx=Math.cos(rad), vy=-Math.sin(rad), half=dVisual()/2;
+ const open=clip(10+S.a/.18e-3*8,11,17),end=205;
+ const segments=[[-end,-half-open],[-half+open,half-open],[half+open,end]];
+ c.save();c.lineCap='butt';
+ for(const [t0,t1] of segments){if(t1<t0)continue;
+  line(c,cx+vx*t0,cy+vy*t0,cx+vx*t1,cy+vy*t1,'#58778f',17);
+  line(c,cx+vx*t0,cy+vy*t0,cx+vx*t1,cy+vy*t1,'#a3c2d2',5);
+ }
+ c.restore();
+ // slit positions are separated along the tilted plate, not merely in its vertical projection.
+ pts.forEach(p=>{circ(c,p.x,p.y,11,'#14556d','#aceeff',2.1);circ(c,p.x,p.y,3.5,'#f5fcff');});
+ // d between physical slit centers along the plate
+ line(c,pts[0].x,pts[0].y,pts[1].x,pts[1].y,'#ffc77d',1.6);
+ txt(c,'d',cx+Math.max(20,half*vx+14),cy+11,'#ffdfa6','800 15px system-ui');
+ // projected separation perpendicular to horizontal light direction
+ const py1=pts[0].y,py2=pts[1].y,lx=G.slitX-124;
+ c.save();c.setLineDash([3,5]);line(c,pts[0].x,py1,lx,py1,'#96eff4aa',1);line(c,pts[1].x,py2,lx,py2,'#96eff4aa',1);c.restore();
+ line(c,lx,py1,lx,py2,'#9eeaff',2);
+ arrow(c,lx,py1,-Math.PI/2,'#9eeaff',6);arrow(c,lx,py2,Math.PI/2,'#9eeaff',6);
+ txt(c,'d′',lx-21,cy,'#aaf8ff','800 16px system-ui');
+ txt(c,'d′ = d sinα',lx-68,G.cy+132,'#9cf0ff','700 14px system-ui');
+ // Incidence angle between incoming horizontal ray and tilted slit plate.
+ const ar=61;
+ line(c,cx,cy,cx+ar+15,cy,'#f7e3ba85',1.6);
+ line(c,cx,cy,cx+(ar+15)*vx,cy-(ar+15)*Math.sin(rad),'#f7e3ba85',1.6);
+ c.save();c.strokeStyle='#ffe3a8';c.lineWidth=2;c.beginPath();c.arc(cx,cy,ar,0,-rad,true);c.stroke();c.restore();
+ txt(c,'α = '+S.phi+'°',cx+ar+10,cy-33,'#ffdda0','800 15px system-ui');
+ txt(c,'S2',cx-9,582,'#dbeffa','750 15px system-ui');
+ txt(c,'拖曳藍點調整 d',cx-104,198,'#9deafa','700 12px system-ui');
+}
+function drawRotationHandle(){
+ const c=ctx,h=rotHandle();
+ c.save();c.setLineDash([5,6]);c.strokeStyle='#dbac58aa';c.lineWidth=1.7;c.beginPath();c.arc(h.cx,h.cy,h.R,-Math.PI/2,-Math.PI/8);c.stroke();c.setLineDash([]);
+ line(c,h.cx,h.cy,h.x,h.y,'#d6b36a8a',1.8);
+ circ(c,h.x,h.y,16,'#7b502b','#ffe6a2',3);
+ txt(c,'↻',h.x,h.y+1,'#fff2cb','800 20px system-ui','center');
+ txt(c,'調整 α',h.x+19,h.y-15,'#ffdfa4','800 12px system-ui');c.restore();
+}
+function drawScreen(){const c=ctx,x=xScreen(),top=G.top,bot=G.bottom,h=bot-top;
+ c.save();c.fillStyle='#13283a';c.fillRect(x-11,top-8,89,h+16);c.strokeStyle='#9abbd0';c.lineWidth=3;c.strokeRect(x-11,top-8,89,h+16);c.drawImage(stripCanvas,x+6,top);
+ c.fillStyle='#a5b9ca';c.fillRect(x-5,top,5,h);c.restore();
+ txt(c,'屏幕 F',x+30,584,'#eff9ff','800 15px system-ui','center');
+ // clearly interactive screen handle
+ circ(c,x+2,126,18,'#213b53','#aeeafd',2);
+ txt(c,'↔',x+2,125,'#defaff','800 20px system-ui','center');
+ txt(c,'拖曳屏幕',x+2,98,'#b8f2ff','700 12px system-ui','center');
+ dimline(G.slitX+11,80,x-7,'D = '+S.D.toFixed(2)+' m','#e2eefe');
+ txt(c,'亮度',x+32,145,'#ebf4f9','700 13px system-ui','center');
+}
+function drawFrontView(){const c=ctx,x=G.faceX,y=G.faceTop,w=G.faceW,h=G.faceH;
+ txt(c,'屏幕正面',x+w/2,143,'#ebf9ff','800 15px system-ui','center');
+ c.fillStyle='#162b3a';c.fillRect(x-8,y-8,w+16,h+16);c.strokeStyle='#5b7f92';c.lineWidth=2;c.strokeRect(x-8,y-8,w+16,h+16);
+ c.drawImage(frontCanvas,x,y);line(c,x+w/2,y,x+w/2,y+h,'#ffffff2e',1);
+ txt(c,'條紋方向固定 · α = '+S.phi+'°',x+w/2,587,'#d5eef7','700 12px system-ui','center');}
+function drawObservation(){if(!S.marks)return; const c=ctx,x=xScreen(),yp=ypx(S.y),pts=slitPoints(),dy=fringe(),textX=x-104;
+ // partial propagation rays to point
+ c.save();c.setLineDash([7,5]);for(let i=0;i<2;i++){line(c,pts[i].x+12,pts[i].y,x-2,yp,i===0?'#8ceafb9e':'#ffd3a4b6',1.5)}line(c,G.slitX+12,G.cy,x-4,G.cy,'#e5eef068',1.2);c.restore();
+ circ(c,x+8,yp,5,'#fcfaff','#6bdbef',2);
+ // angle theta at slit to observation line
+ const ang=Math.atan2(yp-G.cy,x-G.slitX);c.save();c.strokeStyle='#ffe5ac';c.lineWidth=1.9;c.beginPath();c.arc(G.slitX+13,G.cy,49,Math.min(0,ang),Math.max(0,ang));c.stroke();c.restore();txt(c,'θ',G.slitX+66,G.cy+(ang>=0?19:-19),'#ffdfaa','750 14px system-ui');
+ // point displacement y annotate at screen left only
+ const xm=x-23;line(c,xm,G.cy,xm,yp,'#bfe5f7',1.4);
+ if(Math.abs(G.cy-yp)>13){arrow(c,xm,yp,yp>G.cy?Math.PI/2:-Math.PI/2,'#bfe5f7',6);arrow(c,xm,G.cy,yp>G.cy?-Math.PI/2:Math.PI/2,'#bfe5f7',6)}
+ txt(c,'y',xm-15,(G.cy+yp)/2,'#e1f5ff','800 14px system-ui');
+ // selected level on strip not too cluttered
+ txt(c,(S.white?'白光總光強 ':'I/I₀ ')+Iat(S.y).toFixed(2),G.faceX+G.faceW/2,112,'#99f3db','700 13px system-ui','center');
+ if(S.marks&&!S.white){ for(let m=-3;m<=3;m++){const y=m*dy,py=ypx(y);if(py<G.top+7||py>G.bottom-7)continue;line(c,x+1,py,x+8,py,'#cbdce6',1);txt(c,'m='+m,x-56,py,'#c4d7e3','12px system-ui');}}
+}
+function drawScene(){const c=ctx,{W,H}=G;
+ const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c2234');bg.addColorStop(1,'#07131e');c.fillStyle=bg;c.fillRect(0,0,W,H);
+ for(let px=20;px<W;px+=48)line(c,px,0,px,H,'#ffffff08');for(let py=20;py<H;py+=48)line(c,0,py,W,py,'#ffffff08');
+ drawWavefronts();drawSource();drawSlits();drawRotationHandle();drawScreen();drawFrontView();drawObservation();
+ txt(c,'投影光學模型：d′=d sinα；小角度遠場近似 · 圖形尺寸為示意',19,35,'#9cb9ce','12px system-ui');
+}
+function drawGraph(){const c=gc,W=g.width,H=g.height,m={l:72,r:27,t:29,b:47}; const w=W-m.l-m.r,h=H-m.t-m.b;
+ const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0a2032');bg.addColorStop(1,'#071521');c.fillStyle=bg;c.fillRect(0,0,W,H);
+ for(let i=0;i<=5;i++){let yy=m.t+i*h/5;line(c,m.l,yy,W-m.r,yy,i===5?'#cee4ee70':'#ffffff19',i===5?1.3:1)}
+ for(let i=0;i<=8;i++){let xx=m.l+i*w/8;line(c,xx,m.t,xx,m.t+h,'#ffffff13')}
+ const toX=y=>m.l+(y+YHALF)/(2*YHALF)*w, toY=I=>m.t+h*(1-I);
+ if(S.mode==='real'&&S.envelope&&!S.white){c.save();c.setLineDash([7,6]);c.strokeStyle='#a9f5c6';c.lineWidth=1.7;c.beginPath();for(let i=0;i<=800;i++){const y=-YHALF+2*YHALF*i/800,alpha=Math.PI*aProjected()*y/(S.lambda*S.D),env=sinc(alpha)**2,x=toX(y),yy=toY(env);if(!i)c.moveTo(x,yy);else c.lineTo(x,yy)}c.stroke();c.restore()}
+ if(S.mode==='real'&&S.envelope&&S.white){c.save();c.setLineDash([7,6]);c.strokeStyle='#a9f5c6';c.lineWidth=1.6;c.beginPath();for(let i=0;i<=620;i++){const y=-YHALF+2*YHALF*i/620;let tot=0;for(const sp of SPECTRUM)tot+=sinc(Math.PI*aProjected()*y/(sp.lambda*S.D))**2;const env=tot/SPECTRUM.length,x=toX(y),yy=toY(env);if(!i)c.moveTo(x,yy);else c.lineTo(x,yy)}c.stroke();c.restore()}
+ if(S.white){ // Faint RGB component traces convey the spectral mixing; white = mean light intensity.
+  const channelCols=['#f47c7c','#8ff8a1','#8fafff'];
+  for(let k=0;k<3;k++){c.save();c.strokeStyle=channelCols[k]+'78';c.lineWidth=1.1;c.beginPath();for(let i=0;i<=750;i++){const y=-YHALF+2*YHALF*i/750,x=toX(y),yy=toY(whiteColorAt(y).rgb[k]);if(!i)c.moveTo(x,yy);else c.lineTo(x,yy)}c.stroke();c.restore();}
+ }
+ c.save();c.strokeStyle=S.white?'#f8f8fc':S.color;c.lineWidth=S.white?2.8:2.4;c.beginPath();for(let i=0;i<=1400;i++){const y=-YHALF+2*YHALF*i/1400,xx=toX(y),yy=toY(Iat(y));if(!i)c.moveTo(xx,yy);else c.lineTo(xx,yy)}c.stroke();c.restore();
+ const xobs=toX(S.y),iobs=Iat(S.y);c.save();c.setLineDash([5,5]);line(c,xobs,m.t,xobs,m.t+h,'#f3f2ffad',1.1);c.restore();circ(c,xobs,toY(iobs),4.7,'#fff',S.white?'#edfaff':S.color,2);
+ for(let i=0;i<=4;i++)txt(c,(1-i*.25).toFixed(2),m.l-12,m.t+i*h/4,'#acc6d8','12px system-ui','right');
+ for(let i=0;i<=8;i++)txt(c,((-YHALF+2*YHALF*i/8)*1000).toFixed(0),m.l+i*w/8,m.t+h+18,'#acc6d8','12px system-ui','center');
+ txt(c,'I / I₀',22,30,'#d9f2ff','750 14px system-ui');txt(c,'屏幕垂直座標 y（mm）',m.l+w/2,H-13,'#d9f2ff','13px system-ui','center');
+ if(!S.white){txt(c,'Δy ≈ '+mm(fringe()),m.l+12,m.t+17,'#ffdc98','700 13px system-ui');if(S.mode==='real')txt(c,'中心包絡寬 ≈ '+mm(envelopeFull()),m.l+258,m.t+17,'#a8f6c8','700 13px system-ui');}
+ else{txt(c,'白光：白線為光強總和，彩色細線為各色通道',m.l+12,m.t+17,'#e1f1fa','700 13px system-ui');}
+}
+function updateView(){updateUI();makePatterns();drawScene();drawGraph();dirty=false;}
+function modeChange(mode){S.mode=mode;updateView();}
+function applySlitWidthConstraint(){S.a=Math.min(S.a,S.d*.8);}
+// controls
+$('color').addEventListener('change',e=>{if(e.target.value==='white'){S.white=true;S.color='#ffffff';}else{const [nm,col]=e.target.value.split('|');S.white=false;S.lambda=Number(nm)*1e-9;S.color=col;}updateView();});
+for(const id of ['d','D','phi','a','y']) $(id).addEventListener('input',e=>{const v=Number(e.target.value);if(id==='d'){S.d=v*1e-3;applySlitWidthConstraint()}else if(id==='a')S.a=Math.min(v*1e-3,S.d*.8);else if(id==='y')S.y=v*1e-3;else S[id]=v;updateView()});
+for(const id of ['colored','envelope','wave','marks']) $(id).addEventListener('change',e=>{S[id]=e.target.checked;updateView()});
+document.querySelectorAll('#mode button').forEach(b=>b.addEventListener('click',()=>modeChange(b.dataset.mode)));
+$('play').addEventListener('click',()=>{S.playing=!S.playing;updateUI();});
+$('reset').addEventListener('click',()=>{Object.assign(S,{mode:'ideal',lambda:650e-9,color:'#ff6865',d:.22e-3,D:1.5,phi:60,a:.07e-3,y:4.5e-3,colored:false,white:false,envelope:true,wave:true,marks:true,playing:true,elapsed:0});$('color').value='650|#ff6865';updateView();});
+// canvas pointer positions & draggable apparatus
+function ptr(e){const r=scene.getBoundingClientRect();return{x:(e.clientX-r.left)*G.W/r.width,y:(e.clientY-r.top)*G.H/r.height};}
+function hit(x,y){const rot=rotHandle(),xx=xScreen(),pts=slitPoints();
+ if(Math.hypot(x-rot.x,y-rot.y)<26)return'rotate';
+ for(let i=0;i<2;i++)if(Math.hypot(x-pts[i].x,y-pts[i].y)<29)return i===0?'slitTop':'slitBottom';
+ if(Math.abs(x-(xx+2))<28&&Math.abs(y-126)<28)return'screen';
+ if(x>=xx-16&&x<=xx+9&&y>=G.top-10&&y<=G.bottom+12)return'screen';
+ if(x>=xx+9&&x<=xx+81&&y>=G.top&&y<=G.bottom)return'observe';
+ return null;
+}
+function dragMove(mode,p){if(mode==='screen'){S.D=clip(.2+(p.x-645)/219*2.8,.2,3)}
+ else if(mode==='rotate'){const h=rotHandle();S.phi=Math.round(clip(Math.atan2(h.cy-p.y,p.x-h.cx)*180/Math.PI,15,90))}
+ else if(mode==='slitTop'||mode==='slitBottom'){const along=(p.x-G.slitX)*Math.cos(phiRad())-(p.y-G.cy)*Math.sin(phiRad());const visual=clip(2*Math.abs(along),39,213);S.d=clip((visual-39)/174*(MAX_D-MIN_D)+MIN_D,MIN_D,MAX_D);applySlitWidthConstraint()}
+ else if(mode==='observe'){S.y=clip(toY(p.y),-YHALF,YHALF)}
+ updateView();}
+scene.addEventListener('pointerdown',e=>{const p=ptr(e),name=hit(p.x,p.y);if(!name)return;drag=name;scene.setPointerCapture(e.pointerId);dragMove(name,p);e.preventDefault()});
+scene.addEventListener('pointermove',e=>{const p=ptr(e);if(drag){dragMove(drag,p);return}const name=hit(p.x,p.y);scene.style.cursor=name==='screen'?'ew-resize':name==='rotate'?'grab':name&&name.startsWith('slit')?'ns-resize':name==='observe'?'crosshair':'default'});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(ev,()=>{drag=null;scene.style.cursor='default'});
+function raf(t){if(lastTime===null)lastTime=t;let dt=Math.min(.05,(t-lastTime)/1000);lastTime=t;if(S.playing&&S.wave&&!drag){S.elapsed+=dt;drawScene()}requestAnimationFrame(raf)}
+window.__slitSim={state:S,geometry:G,hit,intensityAt:Iat,screenX:xScreen,slitPoints,rotHandle,updateView,dProjected,aProjected,whiteColorAt,fringe};
+updateView();requestAnimationFrame(raf);
+})();
+</script>
+</body></html>
