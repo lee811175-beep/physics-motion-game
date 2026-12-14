@@ -23,7 +23,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 <header><div><div class="kick">INTERACTIVE PHYSICS LAB · OPTICS</div><h1>光的單狹縫繞射｜可拖曳互動實驗</h1><p>沿用雙狹縫動畫的課本側視角：直接拖曳狹縫寬度、狹縫板與入射光夾角 α、狹縫至屏幕距離 D。可選單色光／白光，觀察中央主極大、兩側次極大與光強分布。</p></div><span class="tag">高中物理 · 單狹縫繞射</span></header>
 <section class="main">
 <div class="left">
-<section class="pane"><div class="pane-head"><span>單狹縫裝置與屏幕明暗條紋</span><small>拖曳藍色邊緣、金色旋轉鈕或屏幕</small></div><div class="canvas-wrap"><canvas id="scene" width="1160" height="620" aria-label="可拖曳單狹縫寬度、狹縫板角度與屏幕距離的繞射實驗"></canvas><div class="hint"><b>直接拖曳：</b>藍色狹縫邊緣＝調寬度 a；金色旋轉鈕＝改狹縫板夾角 α；右側屏幕＝改距離 D；點擊亮度條＝查看指定位置光強。屏幕正面會同步顯示中央寬亮紋與較弱的次亮紋。為讓微弱次亮紋可見，屏幕使用亮度增益；下方曲線呈現計算的相對光強。水平方向的屏幕距離 D 使用固定換算比例；縱向尺度為方便觀察而放大，故整張裝置圖不是完全等比例。</div></div><div class="playbar"><button id="reset" class="btn">↺ 還原預設</button><span class="run-note" id="runNote">屏幕亮度依 sinc² 繞射公式計算</span></div></section>
+<section class="pane"><div class="pane-head"><span>單狹縫裝置與屏幕明暗條紋</span><small>拖曳藍色邊緣、金色旋轉鈕或屏幕</small></div><div class="canvas-wrap"><canvas id="scene" width="1160" height="620" aria-label="可拖曳單狹縫寬度、狹縫板角度與屏幕距離的繞射實驗"></canvas><div class="hint"><b>直接拖曳：</b>藍色狹縫邊緣＝調寬度 a；金色旋轉鈕＝改狹縫板夾角 α；右側屏幕＝改距離 D；點擊亮度條＝查看指定位置光強。屏幕正面會同步顯示中央寬亮紋與較弱的次亮紋。為讓微弱次亮紋可見，屏幕使用亮度增益；下方曲線呈現計算的相對光強。水平方向的屏幕距離 D 使用固定換算比例；縱向尺度為方便觀察而放大，故整張裝置圖不是完全等比例。</div></div><div class="playbar"><button id="wavePlay" class="btn primary" type="button" aria-pressed="true">❚❚ 暫停波前</button><button id="reset" class="btn" type="button">↺ 還原預設</button><span class="run-note" id="runNote">波前正在播放 · 屏幕亮度依 sinc² 繞射公式計算</span></div></section>
 <section class="pane"><div class="pane-head"><span>沿屏幕垂直方向的相對光強 I(y)/I₀</span><small id="curveHint">理想相干光模式：中央主極大寬度約為相鄰次極大寬度的兩倍</small></div><div class="canvas-wrap"><canvas id="graph" width="1160" height="330" aria-label="單狹縫繞射光強分布圖"></canvas></div></section>
 </div>
 <aside class="pane side">
@@ -34,7 +34,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 <div class="slider"><label for="D">狹縫－屏幕距離 D <output id="DOut"></output></label><input type="range" id="D" min="0.20" max="3" value="1.20" step="0.01"></div>
 <div class="slider"><label for="phi">狹縫板與入射光夾角 α <output id="phiOut"></output></label><input type="range" id="phi" min="15" max="90" value="90" step="1"></div>
 <div class="slider"><label for="y">屏幕觀察點 y <output id="yOut"></output></label><input type="range" id="y" min="-18" max="18" value="4.5" step="0.1"></div></div>
-<div class="block"><label class="check"><input id="colored" type="checkbox">單色光以色光呈現條紋（白光自動顯示彩色）</label><label class="check"><input id="minima" type="checkbox" checked>標出第一暗紋／中央主極大寬度</label><label class="check"><input id="marks" type="checkbox" checked>顯示觀察角 θ 與屏幕量測線</label></div>
+<div class="block"><label class="check"><input id="showWaves" type="checkbox" checked>顯示波前（入射平面波＋惠更斯點波源）</label><label class="check"><input id="colored" type="checkbox">單色光以色光呈現條紋（白光自動顯示彩色）</label><label class="check"><input id="minima" type="checkbox" checked>標出第一暗紋／中央主極大寬度</label><label class="check"><input id="marks" type="checkbox" checked>顯示觀察角 θ 與屏幕量測線</label></div>
 <div class="block"><div class="title">即時觀測</div><div class="readings"><div class="metric"><small>投影狹縫寬度 a′ = a sinα</small><b class="green" id="aProj"></b></div><div class="metric"><small>中央主極大寬度 W</small><b class="yellow" id="central"></b></div><div class="metric"><small>第一暗紋距中心 |y₁|</small><b id="firstDark"></b></div><div class="metric"><small>觀察角 θ</small><b id="theta"></b></div><div class="metric"><small>相對光強 I/I₀</small><b class="green" id="intensity"></b></div><div class="metric"><small>狹縫－屏幕距離 D</small><b id="screenD"></b></div></div></div>
 </aside></section>
 <section class="explain"><div class="pane"><h2>單狹縫與雙狹縫的不同</h2>
@@ -52,13 +52,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;fl
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),scene=$('scene'),g=$('graph'),ctx=scene.getContext('2d'),gc=g.getContext('2d');
-const S={mode:'ideal',lambda:550e-9,color:'#b7ff80',white:false,a:.14e-3,D:1.2,phi:90,y:4.5e-3,colored:false,minima:true,marks:true};
+const S={mode:'ideal',lambda:550e-9,color:'#b7ff80',white:false,a:.14e-3,D:1.2,phi:90,y:4.5e-3,colored:false,minima:true,marks:true,showWaves:true,wavePlaying:true};
 const G={W:1160,H:620,cy:338,slitX:343,firstX:126,sourceX:62,top:165,bottom:559,faceX:985,faceW:152,faceTop:170,faceH:389};
 const YHALF=.018,MIN_A=.04e-3,MAX_A=.30e-3;
 // Fixed physical distance to screen pixels; moving D NEVER rescales the wave grid.
 // Vertical width is intentionally magnified relative to this horizontal scale.
 const X_PX_PER_M=170;
 let drag=null;
+let waveClock=0,lastTS=0,animationFrame=0;
 const clip=(v,lo,hi)=>Math.max(lo,Math.min(hi,v)),phiRad=()=>S.phi*Math.PI/180;
 function sci(v,unit=''){if(!Number.isFinite(v))return '—';if(Math.abs(v)<1e-20)return '0 '+unit;const sign=v<0?'−':'';v=Math.abs(v);const ex=Math.floor(Math.log10(v)),n=v/Math.pow(10,ex);const m={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return sign+n.toFixed(2)+'×10'+String(ex).split('').map(c=>m[c]??c).join('')+(unit?' '+unit:'');}
 const mm=v=>(v*1e3).toFixed(2)+' mm',sinc=x=>Math.abs(x)<1e-8?1:Math.sin(x)/x;
@@ -112,6 +113,66 @@ function txt(c,str,x,y,col='#d7eaf5',font='13px system-ui',align='left'){c.save(
 function circ(c,x,y,r,col,stroke=null,width=1){c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=col;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}}
 function arrow(c,x,y,ang,col,size=8){c.save();c.translate(x,y);c.rotate(ang);c.beginPath();c.moveTo(size,0);c.lineTo(-size*.6,-size*.62);c.lineTo(-size*.6,size*.62);c.closePath();c.fillStyle=col;c.fill();c.restore();}
 function dimline(x1,y,x2,label,col='#afcee1'){line(ctx,x1,y,x2,y,col,1.3);arrow(ctx,x1,y,Math.PI,col,6);arrow(ctx,x2,y,0,col,6);txt(ctx,label,(x1+x2)/2,y-14,col,'700 15px system-ui','center');}
+
+// Both wave displays use the SAME spatial spacing and propagation speed.
+// Wave crests always move toward +x (from the source toward the screen).
+const WAVE_SPACING=29, WAVE_SPEED=53;
+function sourcePoints(n=7){
+ const [p1,p2]=edgePoints(),pts=[];
+ for(let i=0;i<n;i++){
+  const t=i/(n-1);
+  pts.push({x:p1.x*(1-t)+p2.x*t,y:p1.y*(1-t)+p2.y*t});
+ }
+ return pts;
+}
+function hexToRgba(hex,a){hex=hex.replace('#','');const r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16);return `rgba(${r},${g},${b},${a})`;}
+function positiveMod(v,m){return ((v%m)+m)%m;}
+function drawIncidentWaves(){
+ const c=ctx,spacing=WAVE_SPACING,phase=positiveMod(waveClock*WAVE_SPEED,spacing);
+ const xL=G.firstX+15, xR=G.slitX-26;
+ c.save();
+ c.beginPath();c.rect(xL,G.cy-70,xR-xL,G.cy+70-(G.cy-70));c.clip();
+ c.strokeStyle=S.white?'rgba(213,239,224,.70)':hexToRgba(S.color,.62);
+ c.lineWidth=1.7;
+ c.beginPath();
+ // Increasing time increases x: every straight crest advances toward the slit.
+ for(let x=G.slitX-spacing+phase; x>=xL-spacing; x-=spacing){
+  c.moveTo(x,G.cy-68);c.lineTo(x,G.cy+68);
+ }
+ c.stroke();c.restore();
+ txt(c,'入射平面波前 →',G.firstX+58,G.cy-86,'#b9e8d8','700 12px system-ui','center');
+}
+function drawHuygensWaves(){
+ const c=ctx, pts=sourcePoints(Math.max(6,Math.min(11,Math.round(aVisual()/16))));
+ const xStop=Math.min(G.faceX-20,xScreen()-18);
+ const xMin=Math.min(...pts.map(p=>p.x))-7;
+ const yMin=G.top-12,yMax=G.bottom+12;
+ if(xStop>xMin){
+  c.save();
+  // Clip the visible parts of each expanding circle at the screen. Never remove
+  // a whole arc when its largest x reaches the screen: that caused flashing.
+  c.beginPath();c.rect(xMin,yMin,xStop-xMin,yMax-yMin);c.clip();
+  c.strokeStyle=S.white?'rgba(202,240,220,.60)':hexToRgba(S.color,.62);
+  c.lineWidth=1.12;
+  for(const p of pts){
+   // Tilted slits are reached by the incident plane wave at different times.
+   const phase=positiveMod(waveClock*WAVE_SPEED+G.slitX-p.x,WAVE_SPACING);
+   const farY=Math.max(Math.abs(p.y-yMin),Math.abs(p.y-yMax));
+   const maxRadius=Math.hypot(xStop-p.x,farY)+WAVE_SPACING;
+   for(let r=phase; r<maxRadius; r+=WAVE_SPACING){
+    if(r<.2)continue;
+    // A new wave starts from radius zero and fades in over 12 px.
+    // No discontinuous appearance at a finite 10 px radius.
+    c.globalAlpha=Math.min(1,r/12);
+    c.beginPath();c.arc(p.x,p.y,r,-Math.PI/2,Math.PI/2);c.stroke();
+   }
+  }
+  c.restore();
+ }
+ // Source markers do not flash and remain visible when playback is paused.
+ for(const p of pts)circ(c,p.x,p.y,3.2,'#203847','#dff9ef',1.2);
+ txt(c,'許多點波源（惠更斯原理）',G.slitX+166,G.top-20,'#cceadf','700 12px system-ui','center');
+}
 function drawSource(){const c=ctx,bg=c.createRadialGradient(G.sourceX,G.cy,7,G.sourceX,G.cy,48);bg.addColorStop(0,S.color);bg.addColorStop(1,'#08182600');c.fillStyle=bg;c.beginPath();c.arc(G.sourceX,G.cy,51,0,2*Math.PI);c.fill();circ(c,G.sourceX,G.cy,9,S.color,'#effaff',2);txt(c,S.white?'白光光源':'單色光源',23,G.cy-31,'#e7f5ff','700 13px system-ui');c.fillStyle='#8397a9';c.fillRect(G.firstX-7,184,14,300);c.fillStyle='#0d2334';c.fillRect(G.firstX-9,G.cy-9,18,18);line(c,G.sourceX+9,G.cy,G.firstX-8,G.cy,S.color+'99',2);txt(c,'S1',G.firstX-13,513,'#dbeefa','750 15px system-ui');}
 function drawSlit(){const c=ctx,pts=edgePoints(),cx=G.slitX,cy=G.cy,vx=Math.cos(phiRad()),vy=-Math.sin(phiRad()),half=aVisual()/2;
  // The two long metal edges leave one continuous opening of width a.
@@ -135,7 +196,7 @@ function drawObservation(){const c=ctx,x=xScreen(),yp=ypx(S.y);if(S.marks){c.sav
  circ(c,x+8,yp,5,'#fcfaff','#6bdbef',2);txt(c,(S.white?'白光總光強 ':'I/I₀ ')+Iat(S.y).toFixed(2),G.faceX+G.faceW/2,112,'#99f3db','700 13px system-ui','center');
  if(S.minima&&!S.white&&S.D>=.70){for(const m of [-3,-2,-1,1,2,3]){const y=m*firstMin(S.lambda),py=ypx(y);if(py<G.top+9||py>G.bottom-9)continue;line(c,x+1,py,x+10,py,'#e7d4ab',1.2);txt(c,'m='+m,x-57,py,'#e9cf99','12px system-ui');}}
 }
-function drawScene(){const c=ctx,{W,H}=G,bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c2234');bg.addColorStop(1,'#07131e');c.fillStyle=bg;c.fillRect(0,0,W,H);for(let x=20;x<W;x+=48)line(c,x,0,x,H,'#ffffff08');for(let y=20;y<H;y+=48)line(c,0,y,W,y,'#ffffff08');drawSource();drawSlit();drawRotationHandle();drawScreen();drawFrontView();drawObservation();txt(c,'單狹縫繞射：a′ = a sinα；水平 D 固定比例，縱向放大',19,35,'#9cb9ce','12px system-ui');}
+function drawScene(){const c=ctx,{W,H}=G,bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0c2234');bg.addColorStop(1,'#07131e');c.fillStyle=bg;c.fillRect(0,0,W,H);for(let x=20;x<W;x+=48)line(c,x,0,x,H,'#ffffff08');for(let y=20;y<H;y+=48)line(c,0,y,W,y,'#ffffff08');drawSource();if(S.showWaves)drawIncidentWaves();drawSlit();if(S.showWaves)drawHuygensWaves();drawRotationHandle();drawScreen();drawFrontView();drawObservation();txt(c,S.showWaves?'單狹縫繞射：a′ = a sinα；波前為惠更斯點波源示意（非真實比例）':'單狹縫繞射：a′ = a sinα；已隱藏波前；水平 D 固定比例，縱向放大',19,35,'#9cb9ce','12px system-ui');}
 function drawGraph(){const c=gc,W=g.width,H=g.height,m={l:72,r:27,t:29,b:47},w=W-m.l-m.r,h=H-m.t-m.b,bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0a2032');bg.addColorStop(1,'#071521');c.fillStyle=bg;c.fillRect(0,0,W,H);
  for(let i=0;i<=5;i++){const yy=m.t+i*h/5;line(c,m.l,yy,W-m.r,yy,i===5?'#cee4ee70':'#ffffff19',i===5?1.3:1);}for(let i=0;i<=8;i++){const xx=m.l+i*w/8;line(c,xx,m.t,xx,m.t+h,'#ffffff13');}
  const toX=y=>m.l+(y+YHALF)/(2*YHALF)*w,toY=I=>m.t+h*(1-I);
@@ -150,13 +211,30 @@ function drawGraph(){const c=gc,W=g.width,H=g.height,m={l:72,r:27,t:29,b:47},w=W
  txt(c,S.white?'白光：白線為總光強，彩色線為色彩通道':'中央主極大：±λD/a′ 之間',m.l+12,m.t+17,'#ffdc98','700 13px system-ui');
  if(S.mode==='real'&&!S.white)txt(c,'淡藍虛線：理想 sinc²；實線：實驗示意',m.l+380,m.t+17,'#b0ddef','700 12px system-ui');
 }
-function updateView(){updateUI();makePatterns();drawScene();drawGraph();}
+function syncWaveControls(){
+ $('showWaves').checked=S.showWaves;
+ $('wavePlay').textContent=S.wavePlaying?'❚❚ 暫停波前':'▶ 播放波前';
+ $('wavePlay').setAttribute('aria-pressed',String(S.wavePlaying));
+ $('runNote').textContent=(S.showWaves?(S.wavePlaying?'波前正在播放':'波前已暫停'):'波前已隱藏')+' · 屏幕亮度依 sinc² 繞射公式計算';
+}
+function maybeAnimate(){if(S.showWaves&&S.wavePlaying&&!animationFrame){lastTS=0;animationFrame=requestAnimationFrame(animate);}}
+function updateView(){updateUI();makePatterns();drawGraph();syncWaveControls();drawScene();maybeAnimate();}
+function animate(ts){
+ animationFrame=0;
+ if(!S.showWaves||!S.wavePlaying){lastTS=0;return;}
+ if(!lastTS)lastTS=ts;
+ const dt=Math.min(.05,(ts-lastTS)/1000);lastTS=ts;
+ waveClock+=dt;drawScene();
+ animationFrame=requestAnimationFrame(animate);
+}
 function changeMode(mode){S.mode=mode;updateView();}
 $('color').addEventListener('change',e=>{if(e.target.value==='white'){S.white=true;S.color='#ffffff';}else{const [nm,col]=e.target.value.split('|');S.white=false;S.lambda=Number(nm)*1e-9;S.color=col;}updateView();});
 for(const id of ['a','D','phi','y'])$(id).addEventListener('input',e=>{const v=Number(e.target.value);if(id==='a')S.a=v*1e-3;else if(id==='y')S.y=v*1e-3;else S[id]=v;updateView();});
 for(const id of ['colored','minima','marks'])$(id).addEventListener('change',e=>{S[id]=e.target.checked;updateView();});
+$('showWaves').addEventListener('change',e=>{S.showWaves=e.target.checked;syncWaveControls();drawScene();maybeAnimate();});
+$('wavePlay').addEventListener('click',()=>{S.wavePlaying=!S.wavePlaying;syncWaveControls();drawScene();maybeAnimate();});
 document.querySelectorAll('#mode button').forEach(b=>b.addEventListener('click',()=>changeMode(b.dataset.mode)));
-$('reset').addEventListener('click',()=>{Object.assign(S,{mode:'ideal',lambda:550e-9,color:'#b7ff80',white:false,a:.14e-3,D:1.2,phi:90,y:4.5e-3,colored:false,minima:true,marks:true});$('color').value='550|#b7ff80';updateView();});
+$('reset').addEventListener('click',()=>{Object.assign(S,{mode:'ideal',lambda:550e-9,color:'#b7ff80',white:false,a:.14e-3,D:1.2,phi:90,y:4.5e-3,colored:false,minima:true,marks:true,showWaves:true,wavePlaying:true});waveClock=0;$('color').value='550|#b7ff80';updateView();});
 function ptr(e){const r=scene.getBoundingClientRect();return{x:(e.clientX-r.left)*G.W/r.width,y:(e.clientY-r.top)*G.H/r.height};}
 function hit(x,y){const rot=rotHandle(),xx=xScreen(),pts=edgePoints();if(Math.hypot(x-rot.x,y-rot.y)<27)return'rotate';for(let i=0;i<2;i++)if(Math.hypot(x-pts[i].x,y-pts[i].y)<30)return i===0?'edgeTop':'edgeBottom';if(Math.abs(x-(xx+2))<29&&Math.abs(y-126)<29)return'screen';if(x>=xx-16&&x<=xx+9&&y>=G.top-10&&y<=G.bottom+12)return'screen';if(x>=xx+9&&x<=xx+81&&y>=G.top&&y<=G.bottom)return'observe';return null;}
 function dragMove(mode,p){if(mode==='screen'){S.D=clip((p.x-G.slitX)/X_PX_PER_M,.2,3);}else if(mode==='rotate'){const h=rotHandle();S.phi=Math.round(clip(Math.atan2(h.cy-p.y,p.x-h.cx)*180/Math.PI,15,90));}else if(mode==='edgeTop'||mode==='edgeBottom'){
@@ -167,7 +245,7 @@ function dragMove(mode,p){if(mode==='screen'){S.D=clip((p.x-G.slitX)/X_PX_PER_M,
 scene.addEventListener('pointerdown',e=>{const p=ptr(e),name=hit(p.x,p.y);if(!name)return;drag=name;scene.setPointerCapture(e.pointerId);dragMove(name,p);e.preventDefault();});
 scene.addEventListener('pointermove',e=>{const p=ptr(e);if(drag){dragMove(drag,p);return;}const name=hit(p.x,p.y);scene.style.cursor=name==='screen'?'ew-resize':name==='rotate'?'grab':name&&name.startsWith('edge')?'ns-resize':name==='observe'?'crosshair':'default';});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(ev,()=>{drag=null;scene.style.cursor='default';});
-window.__singleSlit={state:S,geometry:G,hit,edgePoints,rotHandle,screenX:xScreen,firstMin,centralWidth,rawIdeal,intensityAt:Iat,whiteColorAt,updateView,aProjected,screenScale:X_PX_PER_M};
+window.__singleSlit={state:S,geometry:G,hit,edgePoints,rotHandle,screenX:xScreen,firstMin,centralWidth,rawIdeal,intensityAt:Iat,whiteColorAt,updateView,aProjected,screenScale:X_PX_PER_M,getWaveClock:()=>waveClock};
 updateView();
 })();
 </script>
